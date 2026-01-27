@@ -1,0 +1,13 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Material Request",
+  "enabled": 1,
+  "modified": "2026-01-16 12:08:59.740628",
+  "module": "ALIS-APP",
+  "name": "Material Request Approval PO",
+  "script": "frappe.ui.form.on('Material Request', {\r\n  refresh(frm) {\r\n    frm.remove_custom_button(__('Request for Quotation'), __('Create'));\r\n    frm.remove_custom_button(__('Supplier Quotation'), __('Create'));\r\n        \r\n    const isDealer = frappe.user_roles.includes(\"ALIS Dealer\");\r\n    const isApproved = (frm.doc.workflow_state === \"Approved\");\r\n\r\n    // Clean-up: remove our custom button first to avoid duplicates on refresh\r\n    frm.remove_custom_button(__('Purchase Order'), __('Create'));\r\n\r\n    // If not Dealer, do nothing (optional as per your earlier design)\r\n    if (!isDealer) return;\r\n\r\n    // Always hide other create actions unless approved\r\n    if (!isApproved) {\r\n      frm.remove_custom_button(__('Purchase Order'), __('Create'));\r\n      frm.remove_custom_button(__('Request for Quotation'), __('Create'));\r\n      frm.remove_custom_button(__('Supplier Quotation'), __('Create'));\r\n      return;\r\n    }\r\n\r\n    // If Approved: ensure Create -> Purchase Order is available\r\n    // ERPNext may show it automatically only when MR is submitted and MR type is Purchase.\r\n    // We add a custom action that calls the standard mapper, so it appears for Approved state.\r\n    frm.add_custom_button(__('Purchase Order'), () => {\r\n      // Safety checks (helpful messages)\r\n      if (frm.doc.material_request_type !== \"Purchase\") {\r\n        frappe.msgprint(__('Material Request Type must be \"Purchase\" to create a Purchase Order.'));\r\n        return;\r\n      }\r\n      if (frm.doc.docstatus !== 1) {\r\n        frappe.msgprint(__('Please Submit this Material Request first (docstatus must be Submitted) before creating a Purchase Order.'));\r\n        return;\r\n      }\r\n\r\n      // Use standard ERPNext mapping route (works in v15)\r\n      frappe.model.open_mapped_doc({\r\n        method: \"erpnext.stock.doctype.material_request.material_request.make_purchase_order\",\r\n        frm: frm\r\n      });\r\n    }, __('Create'));\r\n  }\r\n});\r\n",
+  "view": "Form"
+ }
+]

@@ -242,3 +242,147 @@ app_license = "mit"
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+
+# ==========================================================
+# FIXTURES — EXPORT EVERYTHING FOR ALIS-APP
+# ==========================================================
+
+fixtures = [
+	# ------------------------------------------------------
+	# CUSTOMIZATION
+	# ------------------------------------------------------
+	{
+		"dt": "Custom Field",
+		"filters": [["module", "=", "ALIS-APP"]],
+	},
+	{
+		"dt": "Property Setter",
+		"filters": [["module", "=", "ALIS-APP"]],
+	},
+	# ------------------------------------------------------
+	# SCRIPTS
+	# ------------------------------------------------------
+	{
+		"dt": "Client Script",
+		"filters": [["module", "=", "ALIS-APP"]],
+	},
+	{
+		"dt": "Server Script",
+		"filters": [["module", "=", "ALIS-APP"]],
+	},
+	# ------------------------------------------------------
+	# WORKFLOW
+	# ------------------------------------------------------
+	# ------------------------------------------------------
+	# WORKFLOW (NO module FIELD!)
+	# ------------------------------------------------------
+	{
+		"dt": "Workflow",
+		"filters": [
+			[
+				"document_type",
+				"in",
+				[
+					"Weapon Type Master",
+					"District",
+					"ALIS Citizen",
+					"Tehsil",
+					"Police Station",
+					"Purpose Master",
+					"Officer Posting",
+					"ALIS Document",
+					"Licence Conditions Master",
+					"ALIS Checklist",
+					"ALIS Timeline",
+					"Arms Licence Application",
+				],
+			]
+		],
+	},
+	{
+		"dt": "Workflow State",
+	},
+	{
+		"dt": "Workflow Action Master",
+	},
+	# ------------------------------------------------------
+	# ROLES & PERMISSIONS
+	# ------------------------------------------------------
+	{
+		"dt": "Role",
+		"filters": [["name", "like", "ALIS%"]],
+	},
+	{
+		"dt": "Custom DocPerm",
+		"filters": [
+			[
+				"parent",
+				"in",
+				[
+					"Weapon Type Master",
+					"District",
+					"ALIS Citizen",
+					"Tehsil",
+					"Police Station",
+					"Purpose Master",
+					"Officer Posting",
+					"ALIS Document",
+					"Licence Conditions Master",
+					"ALIS Checklist",
+					"ALIS Timeline",
+					"Arms Licence Application",
+				],
+			]
+		],
+	},
+	# ------------------------------------------------------
+	# DASHBOARDS & UI
+	# ------------------------------------------------------
+	{
+		"dt": "Dashboard",
+		"filters": [["module", "=", "ALIS-APP"]],
+	},
+	{
+		"dt": "Dashboard Chart",
+		"filters": [["module", "=", "ALIS-APP"]],
+	},
+	{
+		"dt": "Dashboard Chart Source",
+		"filters": [["module", "=", "ALIS-APP"]],
+	},
+	{
+		"dt": "Number Card",
+		"filters": [["module", "=", "ALIS-APP"]],
+	},
+	# ------------------------------------------------------
+	# NOTIFICATIONS / AUTOMATION
+	# ------------------------------------------------------
+	{
+		"dt": "Notification",
+		"filters": [["module", "=", "ALIS-APP"]],
+	},
+	# ------------------------------------------------------
+	# MASTER DATA (EXPORT ALL RECORDS)
+	# ------------------------------------------------------
+	{"dt": "Weapon Type Master"},
+	{"dt": "District"},
+	{"dt": "Tehsil"},
+	{"dt": "Police Station"},
+	{"dt": "Purpose Master"},
+	{"dt": "Licence Conditions Master"},
+	{"dt": "ALIS Checklist"},
+	# ------------------------------------------------------
+	# BUSINESS / TRANSACTION DATA
+	# ------------------------------------------------------
+	{
+		"dt": "ALIS Citizen",
+		"filters": [["is_active", "=", 1]],
+	},
+	{
+		"dt": "Arms Licence Application",
+		"filters": [["docstatus", "<", 2]],
+	},
+	{"dt": "Officer Posting"},
+	{"dt": "ALIS Document"},
+	{"dt": "ALIS Timeline"},
+]

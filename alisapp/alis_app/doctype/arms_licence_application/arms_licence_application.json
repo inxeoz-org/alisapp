@@ -1,0 +1,372 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "ALIS-APP-.#####",
+ "creation": "2025-12-17 12:36:16.768255",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "applicant_data_tab",
+  "section_break_o8ha",
+  "amended_from",
+  "applicant_section",
+  "applicant_user",
+  "applicant_name",
+  "mobile_no",
+  "email_id",
+  "column_break_mpqy",
+  "aadhaar_masked",
+  "dob",
+  "age",
+  "applicant_photo",
+  "address_jurisdiction",
+  "address_line_1",
+  "district",
+  "city_village",
+  "pincode",
+  "column_break_mcwn",
+  "address_line_2",
+  "tehsil",
+  "police_station",
+  "tab_break_txro",
+  "licence_request_section",
+  "weapon_category",
+  "weapon_type",
+  "quantity_requested",
+  "column_break_zobn",
+  "purpose",
+  "justification",
+  "medical_declarations",
+  "medical_certificate",
+  "medical_issue_date",
+  "declaration_text",
+  "declaration_accepted",
+  "tab_break_lqah",
+  "documents_timeline",
+  "documents",
+  "timeline",
+  "tab_break_ohaa",
+  "system_section",
+  "application_status",
+  "current_stage",
+  "submission_date",
+  "scrutiny_tab",
+  "assigned_officer",
+  "assigned_on",
+  "police_tab"
+ ],
+ "fields": [
+  {
+   "fieldname": "applicant_data_tab",
+   "fieldtype": "Tab Break",
+   "label": "Applicant Data"
+  },
+  {
+   "fieldname": "section_break_o8ha",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Arms Licence Application",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "applicant_section",
+   "fieldtype": "Section Break",
+   "label": "Applicant"
+  },
+  {
+   "fieldname": "applicant_user",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Applicant User",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "applicant_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Applicant Name"
+  },
+  {
+   "fieldname": "mobile_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Mobile No"
+  },
+  {
+   "fieldname": "email_id",
+   "fieldtype": "Data",
+   "label": "Email ID"
+  },
+  {
+   "fieldname": "column_break_mpqy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "aadhaar_masked",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Aadhaar (Masked)",
+   "length": 14
+  },
+  {
+   "fieldname": "dob",
+   "fieldtype": "Data",
+   "label": "Date of Birth"
+  },
+  {
+   "fieldname": "age",
+   "fieldtype": "Int",
+   "label": "Age",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "applicant_photo",
+   "fieldtype": "Attach Image",
+   "label": "Applicant Photo"
+  },
+  {
+   "fieldname": "address_jurisdiction",
+   "fieldtype": "Section Break",
+   "label": "Address & Jurisdiction"
+  },
+  {
+   "fieldname": "address_line_1",
+   "fieldtype": "Data",
+   "label": "Address Line 1"
+  },
+  {
+   "fieldname": "district",
+   "fieldtype": "Link",
+   "label": "District",
+   "options": "District"
+  },
+  {
+   "fieldname": "city_village",
+   "fieldtype": "Data",
+   "label": "City / Village"
+  },
+  {
+   "fieldname": "pincode",
+   "fieldtype": "Data",
+   "label": "PIN Code",
+   "length": 6
+  },
+  {
+   "fieldname": "column_break_mcwn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "address_line_2",
+   "fieldtype": "Data",
+   "label": "Address Line 2"
+  },
+  {
+   "fieldname": "tehsil",
+   "fieldtype": "Link",
+   "label": "Tehsil",
+   "options": "Tehsil"
+  },
+  {
+   "fieldname": "police_station",
+   "fieldtype": "Link",
+   "label": "Police Station",
+   "options": "Police Station"
+  },
+  {
+   "fieldname": "tab_break_txro",
+   "fieldtype": "Tab Break",
+   "label": "Licence Request"
+  },
+  {
+   "fieldname": "licence_request_section",
+   "fieldtype": "Section Break",
+   "label": "Licence Request"
+  },
+  {
+   "fieldname": "weapon_category",
+   "fieldtype": "Select",
+   "label": "Weapon Category",
+   "options": "PB (Prohibited Bore)\nNPB (Non-Prohibited Bore)"
+  },
+  {
+   "fieldname": "weapon_type",
+   "fieldtype": "Link",
+   "label": "Weapon Type",
+   "options": "Weapon Type Master"
+  },
+  {
+   "fieldname": "quantity_requested",
+   "fieldtype": "Int",
+   "label": "Quantity Requested",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_zobn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "purpose",
+   "fieldtype": "Link",
+   "label": "Purpose",
+   "options": "Purpose Master"
+  },
+  {
+   "fieldname": "justification",
+   "fieldtype": "Text",
+   "label": "Justification"
+  },
+  {
+   "fieldname": "medical_declarations",
+   "fieldtype": "Section Break",
+   "label": "Medical & Declarations"
+  },
+  {
+   "fieldname": "medical_certificate",
+   "fieldtype": "Attach",
+   "label": "Medical Certificate"
+  },
+  {
+   "fieldname": "medical_issue_date",
+   "fieldtype": "Date",
+   "label": "Medical Issue Date"
+  },
+  {
+   "fieldname": "declaration_text",
+   "fieldtype": "Text",
+   "label": "Declaration Text",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "declaration_accepted",
+   "fieldtype": "Check",
+   "label": "Declaration Accepted"
+  },
+  {
+   "fieldname": "tab_break_lqah",
+   "fieldtype": "Tab Break",
+   "label": "Documents & Timeline"
+  },
+  {
+   "fieldname": "documents_timeline",
+   "fieldtype": "Section Break",
+   "label": "Documents & Timeline"
+  },
+  {
+   "fieldname": "documents",
+   "fieldtype": "Table",
+   "label": "Documents",
+   "options": "ALIS Document"
+  },
+  {
+   "fieldname": "timeline",
+   "fieldtype": "Table",
+   "label": "Timeline",
+   "options": "ALIS Timeline",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_break_ohaa",
+   "fieldtype": "Tab Break",
+   "label": "Status"
+  },
+  {
+   "fieldname": "system_section",
+   "fieldtype": "Section Break",
+   "label": "System"
+  },
+  {
+   "fieldname": "application_status",
+   "fieldtype": "Select",
+   "label": "Application Status",
+   "options": "Draft\nSubmitted\nReturned\nForwarded\nUnder Police Verification\nRejected\nApproved",
+   "read_only": 1
+  },
+  {
+   "fieldname": "current_stage",
+   "fieldtype": "Data",
+   "label": "Current Stage",
+   "read_only": 1
+  },
+  {
+   "fieldname": "submission_date",
+   "fieldtype": "Datetime",
+   "label": "Submission Date",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval: frappe.user.has_role(\"ALIS District Operator\") || frappe.user.has_role(\"ALIS System Admin\")",
+   "fieldname": "scrutiny_tab",
+   "fieldtype": "Tab Break",
+   "label": "Scrutiny"
+  },
+  {
+   "fieldname": "assigned_officer",
+   "fieldtype": "Link",
+   "label": "Assigned Officer",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "assigned_on",
+   "fieldtype": "Datetime",
+   "label": "Assigned On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "police_tab",
+   "fieldtype": "Tab Break",
+   "label": "Timeline & Audit"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-01-27 15:59:25.681688",
+ "modified_by": "Administrator",
+ "module": "ALIS-APP",
+ "name": "Arms Licence Application",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALIS District Operator",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

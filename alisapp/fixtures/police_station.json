@@ -1,0 +1,22 @@
+[
+ {
+  "district_name": null,
+  "docstatus": 0,
+  "doctype": "Police Station",
+  "is_active": 1,
+  "modified": "2025-12-17 16:48:06.887920",
+  "name": "bikuche76b",
+  "police_station_code": "MPNGR",
+  "police_station_name": "M P Nagar"
+ },
+ {
+  "district_name": null,
+  "docstatus": 0,
+  "doctype": "Police Station",
+  "is_active": 1,
+  "modified": "2025-12-17 16:48:21.572642",
+  "name": "bn7ulmmdc2",
+  "police_station_code": "ARERA",
+  "police_station_name": "Arera Hills"
+ }
+]

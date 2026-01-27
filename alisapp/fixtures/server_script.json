@@ -1,0 +1,40 @@
+[
+ {
+  "allow_guest": 0,
+  "api_method": null,
+  "cron_format": null,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Insert",
+  "enable_rate_limit": 0,
+  "event_frequency": "All",
+  "modified": "2026-01-02 11:30:12.475260",
+  "module": "ALIS-APP",
+  "name": "Arms Application Permission Query",
+  "rate_limit_count": 5,
+  "rate_limit_seconds": 86400,
+  "reference_doctype": "Arms Licence Application",
+  "script": "# In a Permission Query script, the 'user' variable is already provided.\r\n# Instead of checking roles (which is restricted), we query the 'Officer Posting'\r\n# If a record exists for this user, we apply the filter.\r\n\r\nofficer_assignments = frappe.get_all(\r\n    \"Officer Posting\",\r\n    filters={\"user\": user, \"is_active\": 1},\r\n    pluck=\"district\"\r\n)\r\n\r\nif officer_assignments:\r\n    # Convert list of districts into a SQL-safe string\r\n    # e.g., 'District A', 'District B'\r\n    district_list = \", \".join([frappe.db.escape(d) for d in officer_assignments])\r\n    \r\n    # Define the 'conditions' variable - this is what Frappe looks for\r\n    conditions = f\"(`tabArms Licence Application`.district IN ({district_list}) AND `tabArms Licence Application`.application_status = 'Submitted')\"\r\nelse:\r\n    # If the user has no Officer Posting, we can either show nothing:\r\n    # conditions = \"1=0\"\r\n    # Or show everything (default for Admin):\r\n    conditions = \"\"",
+  "script_type": "Permission Query"
+ },
+ {
+  "allow_guest": 0,
+  "api_method": null,
+  "cron_format": null,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Server Script",
+  "doctype_event": "After Save",
+  "enable_rate_limit": 0,
+  "event_frequency": "All",
+  "modified": "2026-01-16 14:31:05.435387",
+  "module": "ALIS-APP",
+  "name": "User Permission Creation for Company-Supplier with User",
+  "rate_limit_count": 5,
+  "rate_limit_seconds": 86400,
+  "reference_doctype": "Supplier",
+  "script": "# 1. Get Company from the first row of the Accounts child table\r\ntarget_company = None\r\nif doc.accounts:\r\n    target_company = doc.accounts[0].company\r\n\r\n# 2. Loop through Portal Users\r\nfor row in doc.portal_users:\r\n    user_email = row.user\r\n    if not user_email:\r\n        continue\r\n\r\n    # Create Permission for Supplier if it doesn't exist\r\n    if not frappe.db.exists(\"User Permission\", {\"user\": user_email, \"allow\": \"Supplier\", \"for_value\": doc.name}):\r\n        frappe.get_doc({\r\n            \"doctype\": \"User Permission\",\r\n            \"user\": user_email,\r\n            \"allow\": \"Supplier\",\r\n            \"for_value\": doc.name\r\n        }).insert(ignore_permissions=True)\r\n\r\n    # Create Permission for Company if it doesn't exist\r\n    if target_company:\r\n        if not frappe.db.exists(\"User Permission\", {\"user\": user_email, \"allow\": \"Company\", \"for_value\": target_company}):\r\n            frappe.get_doc({\r\n                \"doctype\": \"User Permission\",\r\n                \"user\": user_email,\r\n                \"allow\": \"Company\",\r\n                \"for_value\": target_company\r\n            }).insert(ignore_permissions=True)",
+  "script_type": "DocType Event"
+ }
+]

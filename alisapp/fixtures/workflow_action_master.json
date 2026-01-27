@@ -1,0 +1,65 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-12-16 17:35:38.372582",
+  "name": "Reject",
+  "workflow_action_name": "Reject"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-12-16 17:35:38.374127",
+  "name": "Review",
+  "workflow_action_name": "Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-12-31 17:11:16.847393",
+  "name": "Forwarded to Police",
+  "workflow_action_name": "Forwarded to Police"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-12-31 17:11:59.022256",
+  "name": "Citizen Re-Submit",
+  "workflow_action_name": "Citizen Re-Submit"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-12-31 17:08:22.943369",
+  "name": "Submit Application",
+  "workflow_action_name": "Submit Application"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-12-31 17:10:12.454434",
+  "name": "Start Scrutiny",
+  "workflow_action_name": "Start Scrutiny"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-12-31 17:10:43.565188",
+  "name": "Return for Correction",
+  "workflow_action_name": "Return for Correction"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-01-12 19:00:36.343400",
+  "name": "Submit Requisition",
+  "workflow_action_name": "Submit Requisition"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-12-16 17:35:38.368896",
+  "name": "Approve",
+  "workflow_action_name": "Approve"
+ }
+]

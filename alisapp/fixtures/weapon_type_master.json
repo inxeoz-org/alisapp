@@ -1,0 +1,22 @@
+[
+ {
+  "calibre": "0.5",
+  "docstatus": 0,
+  "doctype": "Weapon Type Master",
+  "is_active": 1,
+  "modified": "2025-12-22 14:29:35.674485",
+  "name": "ajv933823n",
+  "weapon_category": "PB (Prohibited Bore)",
+  "weapon_type": "Pistol"
+ },
+ {
+  "calibre": "0.22",
+  "docstatus": 0,
+  "doctype": "Weapon Type Master",
+  "is_active": 1,
+  "modified": "2025-12-22 14:30:12.877628",
+  "name": "ag4g19307f",
+  "weapon_category": "NPB (Non-Prohibited Bore)",
+  "weapon_type": "Revolver"
+ }
+]
