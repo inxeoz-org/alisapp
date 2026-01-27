@@ -385,4 +385,16 @@ fixtures = [
 	{"dt": "Officer Posting"},
 	{"dt": "ALIS Document"},
 	{"dt": "ALIS Timeline"},
+	{
+		"dt": "Web Page",
+		"filters": [["module", "=", "ALIS-APP"]],
+	},
+	{
+		"dt": "Workspace",
+		"filters": [["module", "=", "ALIS-APP"]],
+	},
+	{
+		"dt": "Print Format",
+		"filters": [["module", "=", "ALIS-APP"]],
+	},
 ]
