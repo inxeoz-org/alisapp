@@ -1,0 +1,24 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Arms Licence Application",
+  "enabled": 1,
+  "modified": "2025-12-17 13:04:31.099333",
+  "module": null,
+  "name": "Arms Licence Application CScript",
+  "script": "frappe.ui.form.on('Arms Licence Application', {\r\n  refresh(frm) {\r\n    // Default values on new\r\n    if (frm.is_new()) {\r\n      if (!frm.doc.applicant_user) frm.set_value('applicant_user', frappe.session.user);\r\n      if (!frm.doc.application_status) frm.set_value('application_status', 'Draft');\r\n      if (!frm.doc.current_stage) frm.set_value('current_stage', 'Draft');\r\n\r\n      if (!frm.doc.declaration_text) {\r\n        frm.set_value('declaration_text',\r\n          \"I hereby declare that the information provided is true and complete. \" +\r\n          \"I understand that furnishing false information may lead to rejection/cancellation and legal action.\"\r\n        );\r\n      }\r\n    }\r\n\r\n    // Filter Police Station by District\r\n    frm.set_query('police_station', () => {\r\n      if (!frm.doc.district) return {};\r\n      return { filters: { district: frm.doc.district } };\r\n    });\r\n\r\n    // Filter Tehsil by District (if your Tehsil has district field)\r\n    frm.set_query('tehsil', () => {\r\n      if (!frm.doc.district) return {};\r\n      return { filters: { district: frm.doc.district } };\r\n    });\r\n  },\r\n\r\n  dob(frm) {\r\n    if (!frm.doc.dob) return;\r\n    const age = moment().diff(moment(frm.doc.dob), 'years');\r\n    frm.set_value('age', age);\r\n  },\r\n\r\n  validate(frm) {\r\n    // Declaration\r\n    if (!frm.doc.declaration_accepted) {\r\n      frappe.throw(\"Declaration must be accepted before submission.\");\r\n    }\r\n\r\n    // Age rule (adjust policy later if needed)\r\n    if (frm.doc.age && frm.doc.age < 21) {\r\n      frappe.throw(\"Applicant must be at least 21 years old.\");\r\n    }\r\n\r\n    // Aadhaar masked format basic check (optional)\r\n    if (frm.doc.aadhaar_masked && !frm.doc.aadhaar_masked.includes('X')) {\r\n      frappe.msgprint(\"Note: Aadhaar should be stored masked (e.g., XXXX-XXXX-1234).\");\r\n    }\r\n  }\r\n});\r\n",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Material Request",
+  "enabled": 1,
+  "modified": "2026-01-16 12:08:59.740628",
+  "module": "ALIS-APP",
+  "name": "Material Request Approval PO",
+  "script": "frappe.ui.form.on('Material Request', {\r\n  refresh(frm) {\r\n    frm.remove_custom_button(__('Request for Quotation'), __('Create'));\r\n    frm.remove_custom_button(__('Supplier Quotation'), __('Create'));\r\n        \r\n    const isDealer = frappe.user_roles.includes(\"ALIS Dealer\");\r\n    const isApproved = (frm.doc.workflow_state === \"Approved\");\r\n\r\n    // Clean-up: remove our custom button first to avoid duplicates on refresh\r\n    frm.remove_custom_button(__('Purchase Order'), __('Create'));\r\n\r\n    // If not Dealer, do nothing (optional as per your earlier design)\r\n    if (!isDealer) return;\r\n\r\n    // Always hide other create actions unless approved\r\n    if (!isApproved) {\r\n      frm.remove_custom_button(__('Purchase Order'), __('Create'));\r\n      frm.remove_custom_button(__('Request for Quotation'), __('Create'));\r\n      frm.remove_custom_button(__('Supplier Quotation'), __('Create'));\r\n      return;\r\n    }\r\n\r\n    // If Approved: ensure Create -> Purchase Order is available\r\n    // ERPNext may show it automatically only when MR is submitted and MR type is Purchase.\r\n    // We add a custom action that calls the standard mapper, so it appears for Approved state.\r\n    frm.add_custom_button(__('Purchase Order'), () => {\r\n      // Safety checks (helpful messages)\r\n      if (frm.doc.material_request_type !== \"Purchase\") {\r\n        frappe.msgprint(__('Material Request Type must be \"Purchase\" to create a Purchase Order.'));\r\n        return;\r\n      }\r\n      if (frm.doc.docstatus !== 1) {\r\n        frappe.msgprint(__('Please Submit this Material Request first (docstatus must be Submitted) before creating a Purchase Order.'));\r\n        return;\r\n      }\r\n\r\n      // Use standard ERPNext mapping route (works in v15)\r\n      frappe.model.open_mapped_doc({\r\n        method: \"erpnext.stock.doctype.material_request.material_request.make_purchase_order\",\r\n        frm: frm\r\n      });\r\n    }, __('Create'));\r\n  }\r\n});\r\n",
+  "view": "Form"
+ }
+]

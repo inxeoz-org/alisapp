@@ -1,0 +1,18 @@
+[
+ {
+  "description": null,
+  "docstatus": 0,
+  "doctype": "Print Heading",
+  "modified": "2025-12-16 17:41:47.942625",
+  "name": "Credit Note",
+  "print_heading": "Credit Note"
+ },
+ {
+  "description": null,
+  "docstatus": 0,
+  "doctype": "Print Heading",
+  "modified": "2025-12-16 17:41:47.948026",
+  "name": "Debit Note",
+  "print_heading": "Debit Note"
+ }
+]

@@ -247,3 +247,61 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+fixtures = [
+    # -------------------------------------------------
+    # 1️⃣ Core DocTypes (already exist, kept for sync)
+    # -------------------------------------------------
+    {
+        "doctype": "DocType",
+        "filters": [["module", "=", "ALIS-APP"]]
+    },
+
+    # -------------------------------------------------
+    # 2️⃣ Fields & Layout (BEFORE workflows)
+    # -------------------------------------------------
+    {"doctype": "Custom Field"},
+    {"doctype": "Property Setter"},
+
+    # -------------------------------------------------
+    # 3️⃣ Client / Server Logic
+    # -------------------------------------------------
+    {"doctype": "Client Script"},
+    {"doctype": "Server Script"},
+
+    # -------------------------------------------------
+    # 4️⃣ Workflow (AFTER fields exist)
+    # -------------------------------------------------
+    {"doctype": "Workflow"},
+    {"doctype": "Workflow State"},
+    {"doctype": "Workflow Transition"},
+
+    # -------------------------------------------------
+    # 5️⃣ Security & Permissions
+    # -------------------------------------------------
+    {"doctype": "Role"},
+    {"doctype": "Role Profile"},
+    {"doctype": "Custom DocPerm"},
+
+    # -------------------------------------------------
+    # 6️⃣ Desk / UI
+    # -------------------------------------------------
+    {"doctype": "Workspace"},
+    {"doctype": "Dashboard"},
+    {"doctype": "Dashboard Chart"},
+    {"doctype": "Number Card"},
+
+    # -------------------------------------------------
+    # 7️⃣ Printing & Web
+    # -------------------------------------------------
+    {"doctype": "Print Format"},
+    {"doctype": "Print Style"},
+    {"doctype": "Print Heading"},
+    {"doctype": "Notification"},
+    {"doctype": "Web Form"},
+    {"doctype": "Web Page"},
+]
+
+
+
+
+

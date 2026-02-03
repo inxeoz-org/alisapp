@@ -1,0 +1,242 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Role Profile",
+  "modified": "2025-12-16 17:37:59.582205",
+  "name": "Inventory",
+  "role_profile": "Inventory",
+  "roles": [
+   {
+    "parent": "Inventory",
+    "parentfield": "roles",
+    "parenttype": "Role Profile",
+    "role": "Stock User"
+   },
+   {
+    "parent": "Inventory",
+    "parentfield": "roles",
+    "parenttype": "Role Profile",
+    "role": "Stock Manager"
+   },
+   {
+    "parent": "Inventory",
+    "parentfield": "roles",
+    "parenttype": "Role Profile",
+    "role": "Item Manager"
+   }
+  ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Role Profile",
+  "modified": "2025-12-16 17:37:59.589350",
+  "name": "Manufacturing",
+  "role_profile": "Manufacturing",
+  "roles": [
+   {
+    "parent": "Manufacturing",
+    "parentfield": "roles",
+    "parenttype": "Role Profile",
+    "role": "Stock User"
+   },
+   {
+    "parent": "Manufacturing",
+    "parentfield": "roles",
+    "parenttype": "Role Profile",
+    "role": "Manufacturing User"
+   },
+   {
+    "parent": "Manufacturing",
+    "parentfield": "roles",
+    "parenttype": "Role Profile",
+    "role": "Manufacturing Manager"
+   }
+  ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Role Profile",
+  "modified": "2025-12-16 17:37:59.603861",
+  "name": "Accounts",
+  "role_profile": "Accounts",
+  "roles": [
+   {
+    "parent": "Accounts",
+    "parentfield": "roles",
+    "parenttype": "Role Profile",
+    "role": "Accounts User"
+   },
+   {
+    "parent": "Accounts",
+    "parentfield": "roles",
+    "parenttype": "Role Profile",
+    "role": "Accounts Manager"
+   }
+  ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Role Profile",
+  "modified": "2025-12-16 17:37:59.609892",
+  "name": "Sales",
+  "role_profile": "Sales",
+  "roles": [
+   {
+    "parent": "Sales",
+    "parentfield": "roles",
+    "parenttype": "Role Profile",
+    "role": "Sales User"
+   },
+   {
+    "parent": "Sales",
+    "parentfield": "roles",
+    "parenttype": "Role Profile",
+    "role": "Stock User"
+   },
+   {
+    "parent": "Sales",
+    "parentfield": "roles",
+    "parenttype": "Role Profile",
+    "role": "Sales Manager"
+   }
+  ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Role Profile",
+  "modified": "2025-12-16 17:37:59.616691",
+  "name": "Purchase",
+  "role_profile": "Purchase",
+  "roles": [
+   {
+    "parent": "Purchase",
+    "parentfield": "roles",
+    "parenttype": "Role Profile",
+    "role": "Item Manager"
+   },
+   {
+    "parent": "Purchase",
+    "parentfield": "roles",
+    "parenttype": "Role Profile",
+    "role": "Stock User"
+   },
+   {
+    "parent": "Purchase",
+    "parentfield": "roles",
+    "parenttype": "Role Profile",
+    "role": "Purchase User"
+   },
+   {
+    "parent": "Purchase",
+    "parentfield": "roles",
+    "parenttype": "Role Profile",
+    "role": "Purchase Manager"
+   }
+  ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Role Profile",
+  "modified": "2025-12-16 17:51:31.232267",
+  "name": "ALIS Police Profile",
+  "role_profile": "ALIS Police Profile",
+  "roles": [
+   {
+    "parent": "ALIS Police Profile",
+    "parentfield": "roles",
+    "parenttype": "Role Profile",
+    "role": "ALIS Police Officer"
+   }
+  ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Role Profile",
+  "modified": "2025-12-16 17:51:40.869938",
+  "name": "ALIS SDM Profile",
+  "role_profile": "ALIS SDM Profile",
+  "roles": [
+   {
+    "parent": "ALIS SDM Profile",
+    "parentfield": "roles",
+    "parenttype": "Role Profile",
+    "role": "ALIS SDM"
+   }
+  ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Role Profile",
+  "modified": "2025-12-16 17:51:55.737348",
+  "name": "ALIS DM Profile",
+  "role_profile": "ALIS DM Profile",
+  "roles": [
+   {
+    "parent": "ALIS DM Profile",
+    "parentfield": "roles",
+    "parenttype": "Role Profile",
+    "role": "ALIS DM"
+   }
+  ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Role Profile",
+  "modified": "2025-12-16 17:52:05.659932",
+  "name": "ALIS Home Profile",
+  "role_profile": "ALIS Home Profile",
+  "roles": [
+   {
+    "parent": "ALIS Home Profile",
+    "parentfield": "roles",
+    "parenttype": "Role Profile",
+    "role": "ALIS Home Officer"
+   }
+  ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Role Profile",
+  "modified": "2025-12-16 17:52:30.914006",
+  "name": "ALIS Citizen Profile",
+  "role_profile": "ALIS Citizen Profile",
+  "roles": [
+   {
+    "parent": "ALIS Citizen Profile",
+    "parentfield": "roles",
+    "parenttype": "Role Profile",
+    "role": "ALIS Citizen"
+   }
+  ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Role Profile",
+  "modified": "2025-12-16 17:47:11.108011",
+  "name": "ALIS District Operator Profile",
+  "role_profile": "ALIS District Operator Profile",
+  "roles": [
+   {
+    "parent": "ALIS District Operator Profile",
+    "parentfield": "roles",
+    "parenttype": "Role Profile",
+    "role": "ALIS District Operator"
+   }
+  ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Role Profile",
+  "modified": "2025-12-16 17:52:19.385348",
+  "name": "ALIS Dealer Profile",
+  "role_profile": "ALIS Dealer Profile",
+  "roles": [
+   {
+    "parent": "ALIS Dealer Profile",
+    "parentfield": "roles",
+    "parenttype": "Role Profile",
+    "role": "ALIS Dealer"
+   }
+  ]
+ }
+]
