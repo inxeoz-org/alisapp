@@ -1,0 +1,81 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+
+<div class="container" style="max-width: 980px; margin: 40px auto;">
+  <div class="card" style="border-radius:16px; box-shadow:0 6px 20px rgba(0,0,0,0.08);">
+    <div class="card-body" style="padding:28px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
+        <div>
+          <h2 style="margin:0;">ALIS Citizen Portal</h2>
+          <p style="color:#666; margin:6px 0 0;">Register, login, apply for arms licence, and track your application status.</p>
+        </div>
+        <div id="authActions" style="display:flex; gap:10px; flex-wrap:wrap;"></div>
+      </div>
+
+      <hr style="margin:18px 0;">
+
+      <div class="row">
+        <div class="col-md-6" style="margin-bottom:14px;">
+          <div class="card" style="border-radius:14px;">
+            <div class="card-body">
+              <h4>Apply for Arms Licence</h4>
+              <p style="color:#666;">Fill the step-by-step wizard and submit your application with documents.</p>
+              <a class="btn btn-primary" href="/apply-arms-licence">Start Application</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6" style="margin-bottom:14px;">
+          <div class="card" style="border-radius:14px;">
+            <div class="card-body">
+              <h4>My Applications</h4>
+              <p style="color:#666;">View drafts/submitted applications, status, and acknowledgements.</p>
+              <a class="btn btn-outline-primary" href="/my-applications">Open My Applications</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="msg" style="margin-top:12px;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  async function postJson(url, data){
+    const r = await fetch(url, { method:"POST", credentials:"same-origin",
+      headers: {"Content-Type":"application/json"}, body: JSON.stringify(data||{})});
+    const j = await r.json();
+    if (j.exc || j.exception) throw new Error(j.exception || "Server error");
+    return j.message;
+  }
+
+  async function load(){
+    const me = await postJson("/api/method/alisapp.citizen_api.me", {});
+    const el = document.getElementById("authActions");
+
+    if (!me || me.is_guest) {
+      el.innerHTML = `
+        <a class="btn btn-outline-primary" href="/citizen/login">Login</a>
+        <a class="btn btn-primary" href="/citizen/register">Register</a>
+      `;
+    } else {
+      el.innerHTML = `
+        <span class="badge badge-light" style="padding:10px;">Logged in: ${me.citizen?.citizen_name || ""}</span>
+        <a class="btn btn-outline-primary" href="/my-applications">My Applications</a>
+        <a class="btn btn-primary" href="/apply-arms-licence">Apply</a>
+        <button class="btn btn-outline-danger" id="logoutBtn">Logout</button>
+      `;
+      document.getElementById("logoutBtn").onclick = async () => {
+        await postJson("/api/method/alisapp.citizen_api.logout", {});
+        window.location.reload();
+      };
+    }
+  }
+  load().catch(e => {
+    document.getElementById("msg").innerHTML = `<div class="alert alert-danger">${e.message}</div>`;
+  });
+})();
+</script>
+
+{% endblock %}

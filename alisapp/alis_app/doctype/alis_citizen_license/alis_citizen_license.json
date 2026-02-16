@@ -1,0 +1,154 @@
+{
+ "actions": [],
+ "autoname": "field:license_no",
+ "creation": "2026-02-09 11:21:42.029023",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "license_attributes_section",
+  "license_type",
+  "license_no",
+  "allowed_weapon_categories",
+  "column_break_gyva",
+  "valid_from",
+  "valid_upto",
+  "allow_multiple_weapon_types",
+  "purchase_limits_section",
+  "max_arms_per_period",
+  "ammo_uom",
+  "column_break_ifqj",
+  "period_type",
+  "max_ammo_per_period",
+  "policy_flags_section",
+  "ammo_allowed_if_arm_purchased",
+  "column_break_nxof",
+  "arms_allowed",
+  "ammo_allowed"
+ ],
+ "fields": [
+  {
+   "fieldname": "license_attributes_section",
+   "fieldtype": "Section Break",
+   "label": "License attributes"
+  },
+  {
+   "fieldname": "license_type",
+   "fieldtype": "Select",
+   "label": "License Type",
+   "options": "Personal\nSports\nOthers"
+  },
+  {
+   "fieldname": "license_no",
+   "fieldtype": "Data",
+   "in_filter": 1,
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "label": "License No",
+   "unique": 1
+  },
+  {
+   "fieldname": "column_break_gyva",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "valid_from",
+   "fieldtype": "Date",
+   "label": "Valid From"
+  },
+  {
+   "fieldname": "valid_upto",
+   "fieldtype": "Date",
+   "label": "Valid Upto"
+  },
+  {
+   "fieldname": "allowed_weapon_categories",
+   "fieldtype": "Select",
+   "label": "Allowed Weapon Category",
+   "options": "PB (Prohibited Bore)\nNPB (Non-Prohibited Bore)"
+  },
+  {
+   "default": "0",
+   "fieldname": "allow_multiple_weapon_types",
+   "fieldtype": "Check",
+   "label": "Allow Multiple Weapon"
+  },
+  {
+   "fieldname": "purchase_limits_section",
+   "fieldtype": "Section Break",
+   "label": "Purchase Limits"
+  },
+  {
+   "default": "0",
+   "fieldname": "max_arms_per_period",
+   "fieldtype": "Int",
+   "label": "Max Arms Per Period"
+  },
+  {
+   "fieldname": "column_break_ifqj",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "period_type",
+   "fieldtype": "Select",
+   "label": "Period Type",
+   "options": "Monthly\nYearly\nLifetime"
+  },
+  {
+   "default": "0",
+   "fieldname": "max_ammo_per_period",
+   "fieldtype": "Int",
+   "label": "Max Ammo Per Period"
+  },
+  {
+   "fieldname": "ammo_uom",
+   "fieldtype": "Select",
+   "label": "Arms UOM",
+   "options": "Nos\nRounds"
+  },
+  {
+   "fieldname": "policy_flags_section",
+   "fieldtype": "Section Break",
+   "label": "Policy Flags"
+  },
+  {
+   "default": "1",
+   "fieldname": "ammo_allowed_if_arm_purchased",
+   "fieldtype": "Check",
+   "label": "Ammo Allowed If Arm Purchased"
+  },
+  {
+   "fieldname": "column_break_nxof",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "arms_allowed",
+   "fieldtype": "Check",
+   "label": "Arms Allowed"
+  },
+  {
+   "default": "0",
+   "fieldname": "ammo_allowed",
+   "fieldtype": "Check",
+   "label": "Ammo Allowed"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-02-12 12:10:58.019114",
+ "modified_by": "Administrator",
+ "module": "ALIS-APP",
+ "name": "ALIS Citizen License",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

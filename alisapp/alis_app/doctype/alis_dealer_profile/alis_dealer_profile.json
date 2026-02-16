@@ -1,0 +1,151 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "field:dealer_name",
+ "creation": "2026-02-07 11:31:43.200304",
+ "default_view": "List",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "ndal_data_section",
+  "ndal_dealer_id",
+  "column_break_ciqn",
+  "dealer_status",
+  "section_break_ryzv",
+  "dealer_name",
+  "dealer_code",
+  "district_name",
+  "column_break_ljbk",
+  "company",
+  "primary_warehouse",
+  "allowed_warehouse",
+  "dealer_users_section",
+  "dealer_user",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "ndal_dealer_id",
+   "fieldtype": "Data",
+   "label": "NDAL Dealer ID"
+  },
+  {
+   "fieldname": "column_break_ciqn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dealer_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Dealer Code"
+  },
+  {
+   "fieldname": "district_name",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "District",
+   "options": "District"
+  },
+  {
+   "fieldname": "section_break_ryzv",
+   "fieldtype": "Section Break",
+   "label": "Dealer Info"
+  },
+  {
+   "fieldname": "dealer_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "label": "Dealer Name",
+   "unique": 1
+  },
+  {
+   "fieldname": "column_break_ljbk",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dealer_status",
+   "fieldtype": "Select",
+   "label": "Dealer Status",
+   "options": "Active\nSuspended\nBlocked"
+  },
+  {
+   "fieldname": "primary_warehouse",
+   "fieldtype": "Link",
+   "label": "Primary Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "allowed_warehouse",
+   "fieldtype": "Table",
+   "label": "Allowed Warehouse",
+   "options": "ALIS Dealer Warehouse Map"
+  },
+  {
+   "fieldname": "dealer_user",
+   "fieldtype": "Table",
+   "label": "Dealer User",
+   "options": "ALIS Dealer User Map"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "dealer_users_section",
+   "fieldtype": "Section Break",
+   "label": "Dealer Users"
+  },
+  {
+   "fieldname": "ndal_data_section",
+   "fieldtype": "Section Break",
+   "label": "NDAL Data"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "ALIS Dealer Profile",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-02-12 11:53:51.734082",
+ "modified_by": "Administrator",
+ "module": "ALIS-APP",
+ "name": "ALIS Dealer Profile",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "dealer_name",
+ "track_changes": 1
+}

@@ -1,0 +1,256 @@
+{% extends "templates/layouts/citizen_base.html" %}
+{% set title = "My Applications | ALIS Portal" %}
+
+{% block page_body %}
+<div class="min-h-screen bg-slate-surface text-slate-800">
+  <main class="max-w-7xl mx-auto px-6 py-10">
+
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+      <div>
+        <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">My Arms Licence Applications</h2>
+        <p class="text-slate-500 mt-1">View and track the status of your submitted and draft applications.</p>
+      </div>
+
+      <a href="/citizen/apply-arms-licence"
+         class="inline-flex items-center px-6 py-3 bg-gov-blue text-white font-bold rounded-2xl hover:bg-blue-800 transition shadow-xl shadow-blue-200">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+        </svg>
+        New Application
+      </a>
+    </div>
+
+    <div id="msg"></div>
+
+    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse" id="tbl">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-[0.12em]">
+              <th class="px-6 py-4">Application No</th>
+              <th class="px-6 py-4">Status</th>
+              <th class="px-6 py-4">Current Stage</th>
+              <th class="px-6 py-4">Submitted On</th>
+              <th class="px-6 py-4 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 bg-white" id="tbody">
+            <tr>
+              <td colspan="5" class="px-6 py-12 text-center text-slate-400 italic">
+                Fetching your records...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+        <div class="text-xs text-slate-500 font-semibold" id="resultInfo">—</div>
+
+        <div class="flex items-center gap-3">
+          <button id="loadMoreBtn"
+            class="px-4 py-2 rounded-xl font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition disabled:opacity-40">
+            Load More
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+{% endblock %}
+
+{% block page_script %}
+<script>
+(function () {
+  // ---------- helpers ----------
+  function esc(s) {
+    return String(s || "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#39;");
+  }
+
+  function setHTML(id, html) {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = html;
+  }
+
+  function setText(id, txt) {
+    const el = document.getElementById(id);
+    if (el) el.innerText = txt;
+  }
+
+  async function fetchJson(url) {
+    const r = await fetch(url, { credentials: "same-origin" });
+    const j = await r.json();
+    if (j && (j.exc || j.exception)) throw new Error(j.exception || "Server error");
+    return j;
+  }
+
+  function statusClass(status) {
+    const s = (status || "").toLowerCase();
+    if (s.includes("approved") || s.includes("granted")) return "bg-green-100 text-green-700";
+    if (s.includes("reject")) return "bg-red-100 text-red-700";
+    if (s.includes("draft")) return "bg-slate-100 text-slate-600";
+    return "bg-blue-100 text-blue-700";
+  }
+
+  function fmtDate(v) {
+    // show as-is if backend already gives desired string
+    if (!v) return "—";
+    return String(v);
+  }
+
+  // ---------- login guard ----------
+  async function ensureCitizenLogin() {
+    try {
+      const meResp = await fetchJson("/api/method/alisapp.citizen_api.me");
+      const me = meResp && meResp.message ? meResp.message : null;
+
+      if (!me || me.is_guest === true || me.is_guest === 1) {
+        const next = encodeURIComponent(window.location.pathname);
+        window.location.replace("/citizen/login?next=" + next);
+        return false;
+      }
+      return true;
+    } catch (e) {
+      const next = encodeURIComponent(window.location.pathname);
+      window.location.replace("/citizen/login?next=" + next);
+      return false;
+    }
+  }
+
+  // ---------- pagination state ----------
+  let pageStart = 0;
+  const pageSize = 25;
+  let totalLoaded = 0;
+  let isDone = false;
+  let loading = false;
+
+  const tbody = document.getElementById("tbody");
+  const loadMoreBtn = document.getElementById("loadMoreBtn");
+
+  function showError(msg) {
+    setHTML("msg",
+      `<div class="p-4 mb-6 bg-red-50 border-l-4 border-red-500 text-red-700 text-sm font-semibold">
+        ${esc(msg || "Unable to load applications.")}
+      </div>`
+    );
+  }
+
+  function setLoadingUI(on) {
+    loading = on;
+    if (loadMoreBtn) loadMoreBtn.disabled = on || isDone;
+    if (loadMoreBtn) loadMoreBtn.innerText = on ? "Loading..." : (isDone ? "No More" : "Load More");
+  }
+
+  function appendRows(rows) {
+    if (!tbody) return;
+
+    if (totalLoaded === 0 && (!rows || rows.length === 0)) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="5" class="px-6 py-16 text-center">
+            <div class="flex flex-col items-center">
+              <svg class="w-12 h-12 text-slate-200 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                </path>
+              </svg>
+              <p class="text-slate-400 font-semibold">No applications found in your account.</p>
+            </div>
+          </td>
+        </tr>`;
+      isDone = true;
+      setLoadingUI(false);
+      setText("resultInfo", "0 records");
+      return;
+    }
+
+    // remove initial "Fetching..." row
+    if (totalLoaded === 0) tbody.innerHTML = "";
+
+    const html = rows.map(d => `
+      <tr class="hover:bg-blue-50/40 transition-colors">
+        <td class="px-6 py-4 whitespace-nowrap">
+          <span class="text-sm font-extrabold text-gov-blue">${esc(d.name || "")}</span>
+        </td>
+        <td class="px-6 py-4 whitespace-nowrap">
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${statusClass(d.application_status)}">
+            ${esc(d.application_status || "Unknown")}
+          </span>
+        </td>
+        <td class="px-6 py-4 whitespace-nowrap">
+          <div class="flex items-center text-sm text-slate-600 font-semibold">
+            <span class="w-2 h-2 bg-gov-accent rounded-full mr-2"></span>
+            ${esc(d.current_stage || "N/A")}
+          </div>
+        </td>
+        <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 font-semibold">
+          ${esc(fmtDate(d.submission_date))}
+        </td>
+        <td class="px-6 py-4 whitespace-nowrap text-right text-sm">
+          <a href="/app/arms-licence-application/${encodeURIComponent(d.name || "")}" target="_blank"
+            class="text-gov-blue font-extrabold hover:text-blue-900 underline decoration-2 underline-offset-4">
+            View Details
+          </a>
+        </td>
+      </tr>
+    `).join("");
+
+    tbody.insertAdjacentHTML("beforeend", html);
+  }
+
+  async function loadPage() {
+    if (loading || isDone) return;
+
+    setLoadingUI(true);
+
+    try {
+      const fields = encodeURIComponent('["name","application_status","current_stage","submission_date"]');
+      const url =
+        `/api/resource/Arms Licence Application` +
+        `?fields=${fields}` +
+        `&order_by=modified desc` +
+        `&limit_start=${pageStart}` +
+        `&limit_page_length=${pageSize}`;
+
+      const res = await fetchJson(url);
+      const rows = (res && res.data) ? res.data : [];
+
+      appendRows(rows);
+
+      totalLoaded += rows.length;
+      pageStart += rows.length;
+
+      // If returned fewer than pageSize, assume no more data
+      if (rows.length < pageSize) isDone = true;
+
+      setText("resultInfo", `${totalLoaded} record(s) loaded`);
+      setLoadingUI(false);
+
+    } catch (e) {
+      setLoadingUI(false);
+      showError(e.message || "Unable to load applications.");
+      console.error("my-arms-applications error:", e);
+    }
+  }
+
+  // ---------- init ----------
+  (async () => {
+    const ok = await ensureCitizenLogin();
+    if (!ok) return;
+
+    // First load
+    await loadPage();
+
+    // Load more click
+    if (loadMoreBtn) loadMoreBtn.addEventListener("click", loadPage);
+  })();
+
+})();
+</script>
+{% endblock %}

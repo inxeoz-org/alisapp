@@ -1,0 +1,304 @@
+{% extends "templates/layouts/citizen_base.html" %}
+{% set title = "Citizen Dashboard | ALIS Portal" %}
+
+{% block page_body %}
+<main class="max-w-7xl mx-auto px-6 py-12">
+
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-12">
+    <div>
+      <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight">
+        Welcome, <span id="userName" class="text-gov-blue">...</span>
+      </h1>
+      <p class="text-slate-500 mt-2 font-medium">
+        Manage your licensing profile and track application stages in real-time.
+      </p>
+    </div>
+
+     <a href="/citizen/apply-arms-licence" id="newApplicationBtn" class="inline-flex items-center px-8 py-4 bg-gov-blue text-white font-bold rounded-2xl shadow-xl shadow-blue-200 hover:bg-blue-800 transition transform hover:scale-[1.02] active:scale-95">
+      <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+      </svg>
+      New Application
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+    <div class="stat-card">
+      <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Active Licenses</p>
+      <p class="text-3xl font-black text-slate-900 mt-1" id="countActive">0</p>
+    </div>
+    <div class="stat-card">
+      <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">In Processing</p>
+      <p class="text-3xl font-black text-slate-900 mt-1" id="countPending">0</p>
+    </div>
+    <div class="stat-card">
+      <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Action Required</p>
+      <p class="text-3xl font-black text-red-600 mt-1" id="countExpiry">0</p>
+    </div>
+    <div class="stat-card">
+      <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Approved Docs</p>
+      <p class="text-3xl font-black text-slate-900 mt-1" id="countDocs">0</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+    <div class="lg:col-span-2">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-8 py-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+          <h3 class="font-extrabold text-slate-800 tracking-tight uppercase text-xs tracking-[0.1em]">
+            Ongoing Applications
+          </h3>
+          <a href="/citizen/my-arms-applications"
+             class="text-xs font-bold text-gov-blue hover:underline underline-offset-4">
+            View Records Archive
+          </a>
+        </div>
+
+        <div id="table-msg"></div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left" id="tbl">
+            <thead>
+              <tr class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.15em] border-b border-slate-100">
+                <th class="px-8 py-4">Reference No</th>
+                <th class="px-8 py-4">Status</th>
+                <th class="px-8 py-4">Current Stage</th>
+                <th class="px-8 py-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-50">
+              <tr>
+                <td colspan="4" class="px-8 py-12 text-center text-slate-400 font-medium italic">
+                  Fetching your secure records...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+<div class="px-8 py-4 border-t border-slate-100 bg-white flex justify-center">
+  <button id="loadMoreBtn"
+    class="hidden px-6 py-2 rounded-xl font-bold border border-slate-200 text-slate-700 hover:bg-slate-50 transition">
+    Load More
+  </button>
+</div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <div class="space-y-6">
+      <h4 class="text-xs font-bold text-slate-400 uppercase tracking-[0.2em] px-2">Service Shortcuts</h4>
+
+      <div class="action-card group" id="dealerDirectoryCard">
+        <div class="flex items-start space-x-4">
+          <div class="p-3 bg-blue-50 rounded-xl text-gov-blue group-hover:bg-gov-blue group-hover:text-white transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4">
+              </path>
+            </svg>
+          </div>
+          <div>
+            <p class="font-bold text-slate-900 group-hover:text-gov-blue">Dealer Directory</p>
+            <p class="text-sm text-slate-500 mt-1">Locate authorized inventory dealers nearby.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 rounded-3xl p-8 text-white relative overflow-hidden shadow-2xl">
+        <div class="relative z-10">
+          <h4 class="text-lg font-bold">Profile Info</h4>
+          <div class="mt-4 space-y-2 opacity-80">
+            <p class="text-xs font-mono" id="profileAadhaar">Aadhaar: XXXX-XXXX-XXXX</p>
+            <p class="text-xs font-mono" id="profileMobile">Mobile: XXXXXX0000</p>
+            <p class="text-xs font-medium uppercase tracking-widest">Verified Citizen Account</p>
+          </div>
+        </div>
+        <svg class="absolute -right-4 -bottom-4 w-24 h-24 text-white/5" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+        </svg>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+{% endblock %}
+
+{% block page_script %}
+
+<script>
+(function () {
+
+  // ---------- Helpers ----------
+  const setText = (id, txt) => {
+    const el = document.getElementById(id);
+    if (el) el.innerText = (txt ?? "");
+  };
+
+  const setHTML = (id, html) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = html;
+  };
+
+  const escapeHtml = (s) => String(s ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+
+  const onlyLast4 = (s) => {
+    const digits = String(s ?? "").replace(/\D/g, "");
+    return digits.length >= 4 ? digits.slice(-4) : "";
+  };
+
+  const maskMobile = (mobile) => {
+    const d = String(mobile ?? "").replace(/\D/g, "");
+    if (d.length < 10) return mobile || "";
+    return "XXXXXX" + d.slice(-4);
+  };
+
+  async function fetchJson(url, opts) {
+    const r = await fetch(url, Object.assign({ credentials: "same-origin" }, (opts || {})));
+
+    // If response is not JSON, this will throw and go to catch
+    const j = await r.json();
+    return j;
+  }
+
+  const getStatusStyle = (status) => {
+    const s = (status || "").toLowerCase();
+    if (s.includes("approved") || s.includes("granted")) return "bg-green-100 text-green-700";
+    if (s.includes("reject")) return "bg-red-100 text-red-700";
+    if (s.includes("draft")) return "bg-gray-100 text-gray-600";
+    return "bg-blue-100 text-blue-700";
+  };
+
+  // ---------- Click Bindings ----------
+  function bindUI() {
+    const newApplicationBtn = document.getElementById("newApplicationBtn");
+    if (newApplicationBtn) {
+      newApplicationBtn.addEventListener("click", () => {
+        window.location.href = "/apply-arms-licence";
+      });
+    }
+
+    const dealerDirectoryCard = document.getElementById("dealerDirectoryCard");
+    if (dealerDirectoryCard) {
+      dealerDirectoryCard.addEventListener("click", () => {
+        window.location.href = "/dealer-directory";
+      });
+    }
+
+    // Logout
+    const logoutBtn = document.getElementById("logoutBtn");
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", async () => {
+        try {
+          // frappe logout endpoint
+          await fetch("/api/method/logout", { method: "POST", credentials: "same-origin" });
+        } catch (e) {
+          // ignore
+        }
+        window.location.replace("/citizen/login");
+      });
+    }
+  }
+
+  // ---------- Main Loader ----------
+  async function loadDashboard() {
+    try {
+      // 1) ME API
+      const meResp = await fetchJson("/api/method/alisapp.citizen_api.me");
+      const me = meResp && meResp.message ? meResp.message : null;
+
+      if (!me || me.is_guest === true || me.is_guest === 1) {
+        window.location.replace("/citizen/login?next=" + encodeURIComponent(window.location.pathname));
+        return;
+      }
+
+      const c = me.citizen || {};
+      const fullName = (c.citizen_name || c.full_name || "Citizen").trim();
+
+      setText("userName", fullName);
+      setText("userInitial", (fullName[0] || "C").toUpperCase());
+
+      // Profile Info box: Aadhaar last4 and mobile last4
+      const mob4 = onlyLast4(c.mobile_no);
+      // You are currently storing only aadhaar_last4 in register page, so prefer that
+      const aad4 = c.aadhaar_last4 || onlyLast4(c.aadhaar_masked);
+
+      // IMPORTANT: Your HTML currently has only profileAadhaar element.
+      // Add another line in HTML with id="profileMobile" (I mention below).
+      if (aad4) setText("profileAadhaar", "Aadhaar: XXXX-XXXX-" + aad4);
+      if (c.mobile_no) setText("profileMobile", "Mobile: " + maskMobile(c.mobile_no));
+
+      // 2) Applications list (top 5)
+      const appsResp = await fetchJson(
+        '/api/resource/Arms Licence Application?fields=["name","application_status","current_stage","submission_date"]&order_by=modified desc&limit_page_length=5'
+      );
+
+      const apps = (appsResp && appsResp.data) ? appsResp.data : [];
+
+      const rows = apps.map(d => `
+        <tr class="hover:bg-slate-50 transition-colors group">
+          <td class="px-8 py-5">
+            <span class="text-sm font-bold text-gov-blue tracking-tight">${escapeHtml(d.name || "")}</span>
+          </td>
+          <td class="px-8 py-5">
+            <span class="status-badge ${getStatusStyle(d.application_status)}">
+              ${escapeHtml(d.application_status || "Unknown")}
+            </span>
+          </td>
+          <td class="px-8 py-5">
+            <div class="flex items-center text-sm text-slate-500 font-medium">
+              <span class="w-1.5 h-1.5 bg-gov-accent rounded-full mr-2"></span>
+              ${escapeHtml(d.current_stage || "N/A")}
+            </div>
+          </td>
+          <td class="px-8 py-5 text-right">
+            <a href="/app/arms-licence-application/${encodeURIComponent(d.name || "")}" target="_blank"
+              class="text-xs font-bold text-gov-blue hover:text-blue-800 underline decoration-2 underline-offset-4">
+              Details
+            </a>
+          </td>
+        </tr>
+      `).join("");
+
+      const tbody = document.querySelector("#tbl tbody");
+      if (tbody) {
+        tbody.innerHTML = rows
+          ? rows
+          : `<tr><td colspan="4" class="px-8 py-20 text-center text-slate-400">No applications found in your account.</td></tr>`;
+      }
+
+      // 3) Counters
+      const pending = apps.filter(a => a.application_status !== "Approved" && a.application_status !== "Rejected").length;
+      const approved = apps.filter(a => a.application_status === "Approved").length;
+
+      setText("countPending", String(pending));
+      setText("countDocs", String(approved));
+      setText("countActive", String(approved));
+      // countExpiry left as-is (0) unless you define logic
+
+    } catch (err) {
+      console.error("Dashboard error:", err);
+      setHTML(
+        "table-msg",
+        `<div class="p-4 mx-8 mt-4 bg-red-50 border-l-4 border-red-500 text-red-700 text-xs font-bold">
+          Dashboard load failed. Open Console for details.
+        </div>`
+      );
+    }
+  }
+
+  // Run
+  bindUI();
+  loadDashboard();
+
+})();
+</script>
+
+{% endblock %}

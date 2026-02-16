@@ -1,0 +1,157 @@
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    'gov-primary': '#1D4ED8',
+                    'gov-accent': '#FBBF24',
+                },
+                fontFamily: { sans: ['Inter', 'sans-serif'] },
+            }
+        }
+    }
+</script>
+
+<div class="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mx-auto">
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-gov-primary rounded-2xl shadow-lg mb-4">
+                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+                </svg>
+            </div>
+            <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight">Citizen Registration</h2>
+            <p class="mt-2 text-gray-600">Create your secure profile to apply for licenses and track inventory.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-xl shadow-gray-200/50 border border-gray-100 overflow-hidden">
+            <div class="p-8 sm:p-12">
+                
+                <div id="msg" class="mb-6 empty:hidden transition-all duration-300"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="md:col-span-2">
+                        <label for="citizen_name" class="block text-sm font-semibold text-gray-700">Full Name</label>
+                        <input id="citizen_name" type="text" 
+                               class="mt-1.5 block w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gov-primary focus:border-gov-primary outline-none transition-all sm:text-sm"
+                               placeholder="As per official documents">
+                    </div>
+
+                    <div>
+                        <label for="mobile_no" class="block text-sm font-semibold text-gray-700">Mobile (10 digits)</label>
+                        <input id="mobile_no" type="text" 
+                               class="mt-1.5 block w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gov-primary focus:border-gov-primary outline-none transition-all sm:text-sm"
+                               placeholder="98XXXXXXXX">
+                    </div>
+
+                    <div>
+                        <label for="email_id" class="block text-sm font-semibold text-gray-700">Email (Optional)</label>
+                        <input id="email_id" type="email" 
+                               class="mt-1.5 block w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gov-primary focus:border-gov-primary outline-none transition-all sm:text-sm"
+                               placeholder="name@email.com">
+                    </div>
+
+                    <div>
+                        <label for="aadhaar_last4" class="block text-sm font-semibold text-gray-700">Aadhaar Last 4 Digits</label>
+                        <input id="aadhaar_last4" type="text" 
+                               class="mt-1.5 block w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gov-primary focus:border-gov-primary outline-none transition-all sm:text-sm"
+                               placeholder="1234">
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-sm font-semibold text-gray-700">Password (min 8 chars)</label>
+                        <input id="password" type="password" 
+                               class="mt-1.5 block w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gov-primary focus:border-gov-primary outline-none transition-all sm:text-sm"
+                               placeholder="Create secure password">
+                    </div>
+                </div>
+
+                <div class="mt-10 flex flex-col sm:flex-row gap-4 items-center border-t border-gray-100 pt-8">
+                    <button id="registerBtn" class="w-full sm:w-auto px-10 py-3.5 bg-gov-primary text-white font-bold rounded-xl shadow-lg shadow-blue-200 hover:bg-blue-700 transition transform active:scale-[0.98]">
+                        Complete Registration
+                    </button>
+                    <a href="/citizen/login" class="w-full sm:w-auto text-center px-10 py-3.5 border border-gray-300 text-gray-700 font-semibold rounded-xl hover:bg-gray-50 transition">
+                        Existing User Login
+                    </a>
+                </div>
+
+                <div class="mt-6 text-center">
+                    <a href="/alisHome" class="text-sm text-gray-400 hover:text-gov-primary flex items-center justify-center transition">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        Back to Portal
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-8 flex justify-center space-x-6 opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
+            <span class="text-[10px] font-bold tracking-widest text-gray-500 uppercase">Secure Data Encryption</span>
+            <span class="text-[10px] font-bold tracking-widest text-gray-500 uppercase">Government Verified</span>
+            <span class="text-[10px] font-bold tracking-widest text-gray-500 uppercase">256-bit SSL</span>
+        </div>
+    </div>
+</div>
+
+<script>
+(function(){
+    // Helper for API Calls
+    async function postJson(url, data){
+        const r = await fetch(url, { 
+            method:"POST", 
+            credentials:"same-origin",
+            headers: {"Content-Type":"application/json"}, 
+            body: JSON.stringify(data||{})
+        });
+        const j = await r.json();
+        
+        if (j._server_messages) {
+            try {
+                const msgs = JSON.parse(j._server_messages).map(x => JSON.parse(x).message).join(" | ");
+                throw new Error(msgs);
+            } catch(e){}
+        }
+        if (j.exc || j.exception) throw new Error(j.exception || "Registration failed");
+        return j.message;
+    }
+
+    // Logic for Button Click
+    document.getElementById("registerBtn").onclick = async () => {
+        const msgDiv = document.getElementById("msg");
+        const btn = document.getElementById("registerBtn");
+        
+        // UI Feedback
+        msgDiv.innerHTML = "";
+        const originalText = btn.innerHTML;
+        btn.innerHTML = `<svg class="animate-spin h-5 w-5 text-white mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>`;
+        btn.disabled = true;
+
+        try {
+            await postJson("/api/method/alisapp.citizen_api.register", {
+                citizen_name: document.getElementById("citizen_name").value,
+                mobile_no: document.getElementById("mobile_no").value,
+                email_id: document.getElementById("email_id").value,
+                aadhaar_last4: document.getElementById("aadhaar_last4").value,
+                password: document.getElementById("password").value
+            });
+            
+            msgDiv.innerHTML = `
+                <div class="p-4 bg-green-50 border-l-4 border-green-600 rounded-xl text-green-800 text-sm font-bold flex items-center">
+                    <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path></svg>
+                    Registration successful. Redirecting...
+                </div>`;
+            
+            window.location.href = "/citizen-dashboard";
+        } catch(e) {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+            msgDiv.innerHTML = `
+                <div class="p-4 bg-red-50 border-l-4 border-red-600 rounded-xl text-red-800 text-sm font-medium flex items-center">
+                    <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"></path></svg>
+                    ${e.message}
+                </div>`;
+        }
+    };
+})();
+</script>

@@ -1,0 +1,152 @@
+{# Authenticated Citizen Base Layout (Frappe Website) #}
+{% extends "templates/web.html" %}
+
+{# Prevent default web navbar/footer blocks if present in your web.html/theme #}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{# Title used by templates/web.html #}
+{% block title %}{{ title or "ALIS Portal" }}{% endblock %}
+
+{# Head section: keep super() so frappe assets load #}
+{% block head_include %}
+  {{ super() }}
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'gov-primary': '#1D4ED8',
+            'gov-accent': '#FBBF24',
+            'gov-bg': '#F9FAFB',
+            'gov-blue': '#1D4ED8',
+            'slate-surface': '#F8FAFC'
+          },
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+
+  <!-- Common CSS -->
+  <style>
+    body { font-family: Inter, sans-serif; background:#F8FAFC; color:#1e293b; }
+    .glass-header { background: rgba(255,255,255,.85); backdrop-filter: blur(10px); }
+    .stat-card { background:#fff; border:1px solid #e2e8f0; border-radius:1.25rem; padding:1.5rem; box-shadow:0 1px 2px rgba(0,0,0,.03); }
+    .action-card { background:#fff; border:1px solid #e2e8f0; border-radius:1.25rem; padding:1.5rem; box-shadow:0 1px 2px rgba(0,0,0,.03); cursor:pointer; }
+    .status-badge { padding:.125rem .625rem; border-radius:9999px; font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+
+ /* --- Hide Frappe Website default header/footer for citizen pages --- */
+  header.navbar,
+  .navbar.navbar-expand,
+  .topbar,
+  .website-navbar,
+  .web-header,
+  .page-header,
+  .web-footer,
+  footer.web-footer,
+  footer {
+    display: none !important;
+  }
+
+  /* Remove extra top spacing that Frappe sometimes adds */
+  .page_content,
+  .page-content,
+  main.container,
+  .container.page-container {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  </style>
+
+  {% block head_extra %}{% endblock %}
+{% endblock %}
+
+{# IMPORTANT:
+   Frappe website pages render inside "page_content" block.
+#}
+{% block page_content %}
+  <div class="min-h-screen bg-slate-surface text-slate-800">
+
+    {# Shared Navbar #}
+    {% include "templates/includes/citizen/navbar_auth.html" %}
+
+    {# Child pages will override THIS block #}
+    {% block page_body %}{% endblock %}
+
+  </div>
+{% endblock %}
+
+{% block script %}
+  {{ super() }}
+
+  <script>
+    (function () {
+      async function getMe() {
+        const r = await fetch("/api/method/alisapp.citizen_api.me", { credentials: "same-origin" });
+        const j = await r.json();
+        return (j && j.message) ? j.message : null;
+      }
+
+      function setUserInitialFromName(name) {
+        const el = document.getElementById("userInitial");
+        if (!el) return;
+        const n = (name || "U").trim();
+        el.innerText = (n ? n.charAt(0) : "U").toUpperCase();
+      }
+
+      async function logout() {
+        try {
+          await fetch("/api/method/logout", { method: "POST", credentials: "same-origin" });
+        } catch (e) {}
+        window.location.replace("/citizen/login");
+      }
+
+      function bindLogout() {
+        const btn = document.getElementById("logoutBtn");
+        if (btn && !btn.__bound) {
+          btn.__bound = true;
+          btn.addEventListener("click", function (e) {
+            e.preventDefault();
+            logout();
+          });
+        }
+      }
+
+      async function enforceSession() {
+        // allow opt-out for public pages if ever needed
+        if (window.__SKIP_CITIZEN_AUTH__ === true) return;
+
+        const me = await getMe();
+        if (!me || me.is_guest === true || me.is_guest === 1) {
+          const next = encodeURIComponent(window.location.pathname);
+          window.location.replace("/citizen/login?next=" + next);
+          return;
+        }
+
+        const c = me.citizen || {};
+        const name = c.citizen_name || c.full_name || me.full_name || "Citizen";
+        setUserInitialFromName(name);
+
+        bindLogout();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", enforceSession);
+      } else {
+        enforceSession();
+      }
+    })();
+  </script>
+
+  {% block page_script %}{% endblock %}
+{% endblock %}

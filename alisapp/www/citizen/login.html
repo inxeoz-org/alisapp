@@ -1,0 +1,231 @@
+{% extends "templates/layouts/citizen_public.html" %}
+{% set title = "Citizen Login | ALIS Portal" %}
+
+{% block head_extra %}
+<style>
+  /* page-specific (optional) */
+</style>
+{% endblock %}
+
+{% block content %}
+
+<main class="min-h-[90vh] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 bg-gray-50">
+
+  <div class="sm:mx-auto sm:w-full sm:max-w-md">
+    <div class="flex justify-center mb-6">
+      <div class="w-14 h-14 bg-gov-primary rounded-2xl flex items-center justify-center shadow-xl shadow-blue-200">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+        </svg>
+      </div>
+    </div>
+
+    <h2 class="text-center text-3xl font-extrabold text-gray-900 tracking-tight">Citizen Login</h2>
+    <p class="mt-2 text-center text-sm text-gray-600">
+      Secure access to Arms Licence & Dealer Inventory System
+    </p>
+  </div>
+
+  <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+    <div class="bg-white py-10 px-6 shadow-2xl shadow-gray-200/50 border border-gray-100 sm:rounded-3xl sm:px-12">
+
+      <!-- Auto-redirect state -->
+      <div id="autoLoginMsg" class="mb-6 hidden">
+        <div class="p-4 bg-blue-50 border-l-4 border-blue-500 rounded-lg flex items-center">
+          <svg class="animate-spin h-5 w-5 text-blue-600 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none"
+            viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor"
+              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/>
+          </svg>
+          <span class="text-blue-800 text-sm font-bold tracking-tight">You are already logged in. Redirecting…</span>
+        </div>
+      </div>
+
+      <div id="msg" class="mb-6 empty:hidden transition-all duration-300"></div>
+
+      <!-- Use a form so Enter works naturally -->
+      <form id="loginForm" class="space-y-6" autocomplete="on">
+        <div>
+          <label for="login_id" class="block text-sm font-semibold text-gray-700">Mobile Number or Email</label>
+          <div class="mt-1.5 relative">
+            <input id="login_id" name="login_id" type="text" required
+              class="appearance-none block w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gov-primary focus:border-gov-primary sm:text-sm transition-all bg-gray-50/50"
+              placeholder="e.g., 98XXXXXXXX or user@email.com">
+          </div>
+        </div>
+
+        <div>
+          <label for="password" class="block text-sm font-semibold text-gray-700">Password</label>
+          <div class="mt-1.5">
+            <input id="password" name="password" type="password" required
+              class="appearance-none block w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gov-primary focus:border-gov-primary sm:text-sm transition-all bg-gray-50/50"
+              placeholder="••••••••">
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <button id="loginBtn" type="submit"
+            class="w-full flex justify-center py-3.5 px-4 border border-transparent rounded-xl shadow-lg text-sm font-bold text-white bg-gov-primary hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gov-primary transition transform active:scale-[0.98]">
+            Sign In to Portal
+          </button>
+        </div>
+      </form>
+
+      <div class="mt-8 flex flex-col space-y-4" id="loginLinks">
+        <div class="relative">
+          <div class="absolute inset-0 flex items-center">
+            <div class="w-full border-t border-gray-200"></div>
+          </div>
+          <div class="relative flex justify-center text-sm">
+            <span class="px-2 bg-white text-gray-400 font-medium">New to ALIS?</span>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center text-sm">
+          <a href="/citizen/register" class="font-bold text-gov-primary hover:text-blue-800 transition">Create an Account</a>
+          <a href="/alisHome" class="text-gray-500 hover:text-gray-800 flex items-center transition">
+            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+            </svg>
+            Back to Home
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="mt-8 text-center text-xs text-gray-400 uppercase tracking-widest font-semibold">
+      Certified Secure • CoE MPSeDC
+    </p>
+  </div>
+
+</main>
+{% endblock %}
+
+{% block page_script %}
+<script>
+(function () {
+  function getNext() {
+    const url = new URL(window.location.href);
+    return url.searchParams.get("next") || "/citizen/dashboard";
+  }
+
+  function setMsg(html) {
+    const msg = document.getElementById("msg");
+    if (msg) msg.innerHTML = html || "";
+  }
+
+  function showAutoRedirectUI() {
+    const auto = document.getElementById("autoLoginMsg");
+    const form = document.getElementById("loginForm");
+    const links = document.getElementById("loginLinks");
+    setMsg("");
+    if (auto) auto.classList.remove("hidden");
+    if (form) form.classList.add("hidden");
+    if (links) links.classList.add("hidden");
+  }
+
+  function getCSRF() {
+    return (window.frappe && frappe.csrf_token) ? frappe.csrf_token : null;
+  }
+
+  async function postJson(url, data) {
+    const csrf = getCSRF();
+    const r = await fetch(url, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: {
+        "Content-Type": "application/json",
+        ...(csrf ? { "X-Frappe-CSRF-Token": csrf } : {})
+      },
+      body: JSON.stringify(data || {})
+    });
+    const j = await r.json();
+    if (j && (j.exc || j.exception)) throw new Error(j.exception || "Request failed");
+    return j.message || j;
+  }
+
+  async function isAlreadyLoggedIn() {
+    try {
+      const r = await fetch("/api/method/alisapp.citizen_api.me", { credentials: "same-origin" });
+      const j = await r.json();
+      const m = (j && j.message) ? j.message : null;
+      if (!m) return false;
+      return (m.is_guest === false || m.is_guest === 0);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  async function doLogin() {
+    const btn = document.getElementById("loginBtn");
+    const loginIdEl = document.getElementById("login_id");
+    const passEl = document.getElementById("password");
+
+    const mobile_or_email = loginIdEl ? loginIdEl.value.trim() : "";
+    const password = passEl ? passEl.value : "";
+
+    if (!mobile_or_email || !password) {
+      setMsg(`
+        <div class="p-4 bg-red-50 border-l-4 border-red-500 rounded-lg flex items-center">
+          <span class="text-red-800 text-sm font-medium tracking-tight">Please enter Mobile/Email and Password.</span>
+        </div>`);
+      return;
+    }
+
+    const original = btn.innerHTML;
+    btn.innerHTML = `<svg class="animate-spin h-5 w-5 text-white mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none"
+      viewBox="0 0 24 24">
+      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+      <path class="opacity-75" fill="currentColor"
+        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+    </svg>`;
+    btn.disabled = true;
+
+    try {
+      await postJson("/api/method/alisapp.citizen_api.login", { mobile_or_email, password });
+      setMsg(`
+        <div class="p-4 bg-green-50 border-l-4 border-green-500 rounded-lg flex items-center">
+          <span class="text-green-800 text-sm font-bold tracking-tight">Login Successful! Redirecting...</span>
+        </div>`);
+      window.location.assign(getNext());
+    } catch (e) {
+      btn.innerHTML = original;
+      btn.disabled = false;
+
+      const safe = (window.frappe && frappe.utils && frappe.utils.escape_html)
+        ? frappe.utils.escape_html(e.message || "Login failed")
+        : String(e.message || "Login failed");
+
+      setMsg(`
+        <div class="p-4 bg-red-50 border-l-4 border-red-500 rounded-lg flex items-center">
+          <span class="text-red-800 text-sm font-medium tracking-tight">${safe}</span>
+        </div>`);
+      console.error("[ALIS] login error:", e);
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", async () => {
+    // Auto-redirect if already logged in
+    const loggedIn = await isAlreadyLoggedIn();
+    if (loggedIn) {
+      showAutoRedirectUI();
+      window.location.replace(getNext());
+      return;
+    }
+
+    // Submit handler
+    const form = document.getElementById("loginForm");
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        doLogin();
+      });
+    }
+  });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALIS | Arms Licence & Inventory System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gov-navy': '#0F172A',
+                        'gov-blue': '#1E40AF',
+                        'gov-gold': '#B45309',
+                        'surface-gray': '#F1F5F9',
+                    },
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        .hero-gradient {
+            background: radial-gradient(circle at top right, #1E3A8A, #0F172A);
+        }
+        .action-card {
+            @apply bg-white p-8 rounded-3xl border border-slate-200 transition-all duration-300 hover:border-gov-blue hover:shadow-[0_20px_50px_rgba(30,64,175,0.1)];
+        }
+        .step-number {
+            @apply w-10 h-10 rounded-full bg-blue-50 text-gov-blue flex items-center justify-center font-bold text-sm mb-4;
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900">
+
+    <div class="bg-gov-navy text-white py-2 px-6 text-[10px] font-bold uppercase tracking-[0.2em] flex justify-between items-center">
+        <span>Government of M.P. • Ministry of Home Affairs</span>
+        <div class="flex space-x-4">
+            <a href="/app" class="hover:text-blue-400">Admin Portal</a>
+        </div>
+    </div>
+
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <div class="w-10 h-10 bg-gov-blue rounded-xl flex items-center justify-center shadow-lg shadow-blue-700/20">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-black text-gov-navy leading-none tracking-tighter">ALIS PORTAL</h1>
+                    <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-1">Arms Licence & Inventory System</p>
+                </div>
+            </div>
+            
+            <div class="hidden lg:flex space-x-10 text-xs font-extrabold uppercase tracking-widest text-slate-600">
+                <a href="/alisHome" class="hover:text-gov-blue transition">Home</a>
+		<a href="#" class="hover:text-gov-blue transition">Services</a>
+                <a href="#" class="hover:text-gov-blue transition">Public Notice</a>
+                <a href="#" class="hover:text-gov-blue transition">Statistics</a>
+            </div>
+
+            <button onclick="window.location.href='/citizen/login'" class="bg-gov-navy text-white px-8 py-3 rounded-2xl text-xs font-bold hover:bg-gov-blue transition transform hover:scale-105 active:scale-95 shadow-xl shadow-slate-900/10">
+                Portal Login
+            </button>
+        </div>
+    </nav>
+
+    <header class="hero-gradient text-white py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
+            <div>
+                <div class="inline-block px-4 py-1.5 bg-blue-500/20 border border-blue-400/30 rounded-full mb-6">
+                    <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-blue-200">Official Gateway to Apply Arm License</span>
+                </div>
+                <h2 class="text-5xl lg:text-7xl font-black tracking-tight leading-[1.1] mb-8">
+                    Smart Licensing. <br>
+                    <span class="text-blue-400">Total Transparency.</span>
+                </h2>
+                <p class="text-lg text-slate-300 mb-10 leading-relaxed font-medium max-w-lg">
+                    A digitized ecosystem for the issuance, renewal, and management of Arms Licences with real-time NDAL database integration.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="window.location.href='/citizen/apply-arms-licence'" class="bg-white text-gov-navy px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-blue-50 transition shadow-2xl">
+                        Apply Now
+                    </button>
+                    <button class="bg-transparent border-2 border-white/20 px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-white/10 transition">
+                        Track Status
+                    </button>
+                </div>
+            </div>
+            
+            <div class="hidden lg:block bg-white/5 backdrop-blur-2xl p-10 rounded-[3rem] border border-white/10">
+                <div class="grid grid-cols-2 gap-8">
+                    <div class="p-6 bg-white/5 rounded-2xl">
+                        <p class="text-blue-400 font-black text-3xl">1.2M+</p>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">UINs Issued</p>
+                    </div>
+                    <div class="p-6 bg-white/5 rounded-2xl">
+                        <p class="text-green-400 font-black text-3xl">1.5M</p>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">Applications</p>
+                    </div>
+                    <div class="col-span-2 p-6 bg-blue-600/20 rounded-2xl border border-blue-500/30">
+                        <p class="text-white font-bold text-sm mb-2 italic">"Efficiency through Digitalization"</p>
+                        <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+                            <div class="h-full bg-blue-400 w-3/4 animate-pulse"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-blue-600/10 rounded-full blur-[120px] -mr-96 -mt-96"></div>
+    </header>
+
+    <div class="max-w-5xl mx-auto px-6 -mt-10 relative z-30">
+        <div class="bg-white p-4 rounded-3xl shadow-2xl border border-slate-200 flex flex-col md:flex-row gap-4 items-center">
+            <div class="flex-grow flex items-center px-4 space-x-3 w-full">
+                <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                <input type="text" placeholder="Verify Application Number..." class="w-full text-sm font-medium focus:outline-none">
+            </div>
+            <button class="bg-gov-blue text-white px-8 py-4 rounded-2xl text-xs font-bold uppercase tracking-widest w-full md:w-auto">Verify Status</button>
+        </div>
+    </div>
+
+    <section class="max-w-7xl mx-auto px-6 py-24">
+        <div class="text-center mb-16">
+            <h3 class="text-xs font-black text-gov-blue uppercase tracking-[0.4em] mb-4">Portal Modules</h3>
+            <h4 class="text-4xl font-black text-gov-navy tracking-tight">Dedicated Access for All Stakeholders</h4>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="action-card group">
+                <div class="w-14 h-14 bg-blue-50 text-gov-blue rounded-2xl flex items-center justify-center mb-6 group-hover:bg-gov-blue group-hover:text-white transition-colors duration-500">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                </div>
+                <h5 class="text-xl font-extrabold text-gov-navy mb-3">Citizens</h5>
+                <p class="text-slate-500 text-sm leading-relaxed mb-6">New application, renewals, and digital license downloads via secure Aadhaar verification.</p>
+                <a href="/citizen/register" class="text-xs font-bold text-gov-blue flex items-center group-hover:translate-x-2 transition-transform uppercase tracking-widest">Register Now →</a>
+            </div>
+
+            <div class="action-card group">
+                <div class="w-14 h-14 bg-amber-50 text-gov-gold rounded-2xl flex items-center justify-center mb-6 group-hover:bg-gov-gold group-hover:text-white transition-colors duration-500">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                </div>
+                <h5 class="text-xl font-extrabold text-gov-navy mb-3">Dealers</h5>
+                <p class="text-slate-500 text-sm leading-relaxed mb-6">Real-time stock management and electronic monthly returns for inventory compliance.</p>
+                <a href="/dealer/login" class="text-xs font-bold text-gov-gold flex items-center group-hover:translate-x-2 transition-transform uppercase tracking-widest">Dealer Portal →</a>
+            </div>
+
+            <div class="action-card group">
+                <div class="w-14 h-14 bg-slate-900 text-white rounded-2xl flex items-center justify-center mb-6 group-hover:bg-gov-navy transition-colors duration-500">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1.01 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                </div>
+                <h5 class="text-xl font-extrabold text-gov-navy mb-3">Law Enforcement</h5>
+                <p class="text-slate-500 text-sm leading-relaxed mb-6">Internal dashboards for SDM, DM, and Police verification workflows.</p>
+                <a href="/dept/login" class="text-xs font-bold text-gov-navy flex items-center group-hover:translate-x-2 transition-transform uppercase tracking-widest">Dept Access →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-slate-100 py-24">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20">
+            <div>
+                <h4 class="text-gov-navy text-3xl font-black tracking-tight mb-10">Application Process</h4>
+                <div class="space-y-10">
+                    <div class="flex space-x-6">
+                        <div class="step-number">01</div>
+                        <div>
+                            <h6 class="font-bold text-gov-navy">Online Submission</h6>
+                            <p class="text-sm text-slate-500 mt-1">Fill the digital form and upload necessary documents via your citizen dashboard.</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-6">
+                        <div class="step-number">02</div>
+                        <div>
+                            <h6 class="font-bold text-gov-navy">Police Verification</h6>
+                            <p class="text-sm text-slate-500 mt-1">Automatic routing of application to your local police station for digital inquiry.</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-6">
+                        <div class="step-number">03</div>
+                        <div>
+                            <h6 class="font-bold text-gov-navy">DM Approval</h6>
+                            <p class="text-sm text-slate-500 mt-1">Final review by the Licensing Authority and generation of Unique Identification Number (UIN).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-[3rem] p-10 shadow-sm border border-slate-200">
+                <h4 class="text-xl font-bold text-gov-navy mb-8 flex items-center">
+                    <span class="w-1.5 h-6 bg-gov-blue rounded-full mr-3"></span> News & Circulars
+                </h4>
+                <div class="divide-y divide-slate-100">
+                    <div class="py-6 first:pt-0 group cursor-pointer">
+                        <span class="text-[10px] font-bold text-blue-500 uppercase tracking-widest">Dec 12, 2025</span>
+                        <h6 class="font-bold text-gov-navy mt-1 group-hover:text-gov-blue transition">Extension of Renewal Window for 2024 Licenses</h6>
+                        <p class="text-xs text-slate-500 mt-2">The deadline for renewal applications has been extended to January 15th...</p>
+                    </div>
+                    <div class="py-6 group cursor-pointer">
+                        <span class="text-[10px] font-bold text-blue-500 uppercase tracking-widest">Nov 28, 2025</span>
+                        <h6 class="font-bold text-gov-navy mt-1 group-hover:text-gov-blue transition">Mandatory UIN Synchronisation Policy</h6>
+                        <p class="text-xs text-slate-500 mt-2">New SOPs released for dealers to verify stock against the central NDAL database.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gov-navy text-white pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center border-b border-white/10 pb-12">
+            <div class="flex items-center space-x-4 mb-8 md:mb-0">
+                <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                </div>
+                <span class="text-lg font-black tracking-widest uppercase italic">ALIS</span>
+            </div>
+            <div class="flex space-x-10 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
+                <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition">Help Desk</a>
+                <a href="#" class="hover:text-white transition">Terms of Service</a>
+            </div>
+        </div>
+        <p class="text-center mt-10 text-slate-500 text-[10px] font-medium uppercase tracking-widest">© 2025 COE MPSeDC | Dept. of Science & Technology</p>
+    </footer>
+
+</body>
+</html>

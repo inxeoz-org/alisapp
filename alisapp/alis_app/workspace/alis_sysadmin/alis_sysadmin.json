@@ -1,0 +1,61 @@
+{
+ "charts": [],
+ "content": "[]",
+ "creation": "2025-12-17 11:30:39.118042",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "share-people",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "ALIS Sysadmin",
+ "links": [],
+ "modified": "2025-12-17 17:57:17.739180",
+ "modified_by": "Administrator",
+ "module": "ALIS-APP",
+ "name": "ALIS Sysadmin",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 8.0,
+ "shortcuts": [
+  {
+   "doc_view": "",
+   "label": "District",
+   "link_to": "District",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "Police Station",
+   "link_to": "Police Station",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "Tehsil",
+   "link_to": "Tehsil",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "Purpose Master",
+   "link_to": "Purpose Master",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "Weapon Type Master",
+   "link_to": "Weapon Type Master",
+   "type": "DocType"
+  }
+ ],
+ "title": "ALIS Sysadmin"
+}

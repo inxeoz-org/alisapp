@@ -1,0 +1,437 @@
+{% extends "templates/layouts/citizen_base.html" %}
+{% set title = "Apply for Arms Licence | ALIS Portal" %}
+
+{% block head_extra %}
+<style>
+  .form-control { width:100%; margin-top:.25rem; padding:.5rem 1rem; background:#fff; border:1px solid #d1d5db; border-radius:.5rem; outline:none; transition:.2s; font-size:.875rem; }
+  .form-control:focus { border-color:#1D4ED8; box-shadow:0 0 0 2px rgba(29,78,216,.20); }
+  .form-group { margin-bottom:1rem; }
+  label { display:block; font-size:.875rem; font-weight:600; color:#374151; margin-bottom:.25rem; }
+  .badge-primary { border-bottom:4px solid #1D4ED8; color:#1D4ED8; background:#eff6ff; font-weight:700; }
+  .badge-light { border-bottom:4px solid transparent; color:#9ca3af; }
+  .badge-light:hover { color:#4b5563; }
+  .alert { padding:1rem; border-radius:.5rem; margin-bottom:1rem; font-size:.875rem; font-weight:600; border-left:4px solid; }
+  .alert-info { background:#eff6ff; border-color:#3b82f6; color:#1e40af; }
+  .alert-danger { background:#fef2f2; border-color:#ef4444; color:#991b1b; }
+</style>
+{% endblock %}
+
+{% block page_body %}
+<main class="max-w-[980px] mx-auto px-4 py-8">
+  <div class="mb-8">
+    <h2 class="text-3xl font-extrabold text-slate-900">Apply for Arms Licence</h2>
+    <p class="text-slate-500">Application Form for Arm License.</p>
+  </div>
+
+  <div id="stepper" class="flex gap-2 mb-8 border-b border-slate-200">
+    <div class="flex-1 text-center py-3 text-sm cursor-default" id="s1">1 Applicant</div>
+    <div class="flex-1 text-center py-3 text-sm cursor-default" id="s2">2 Address</div>
+    <div class="flex-1 text-center py-3 text-sm cursor-default" id="s3">3 Licence</div>
+    <div class="flex-1 text-center py-3 text-sm cursor-default" id="s4">4 Medical</div>
+    <div class="flex-1 text-center py-3 text-sm cursor-default" id="s5">5 Review</div>
+  </div>
+
+  <div id="msg"></div>
+
+  <div class="bg-white rounded-xl shadow-sm border border-slate-200">
+    <div id="panel" class="p-6 md:p-10 min-h-[300px]"></div>
+
+    <div class="bg-slate-50 p-6 border-t border-slate-100 flex justify-between items-center">
+      <button class="px-6 py-2 rounded-lg font-semibold border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-30 transition" id="prevBtn">Previous</button>
+      <div class="flex gap-3">
+        <button class="px-6 py-2 rounded-lg font-semibold border border-gov-primary text-gov-primary hover:bg-blue-50 transition" id="saveBtn">Save Draft</button>
+        <button class="px-8 py-2 rounded-lg font-bold bg-gov-primary text-white hover:bg-blue-700 shadow-lg shadow-blue-100 transition" id="nextBtn">Next</button>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}
+
+{% block page_script %}
+<script>
+(function () {
+  let current = 1;
+  let docname = null;
+
+  let redirectTimer = null;
+  function cancelRedirect() {
+    if (redirectTimer) {
+      clearInterval(redirectTimer);
+      redirectTimer = null;
+    }
+  }
+  function startRedirectCountdown(targetUrl, seconds = 60) {
+    cancelRedirect();
+    let remaining = parseInt(seconds, 10);
+    if (!Number.isFinite(remaining) || remaining < 1) remaining = 60;
+
+    const timerEl = document.getElementById("redirectTimer");
+    if (timerEl) timerEl.innerText = String(remaining);
+
+    redirectTimer = setInterval(() => {
+      remaining -= 1;
+      const el = document.getElementById("redirectTimer");
+      if (el) el.innerText = String(Math.max(remaining, 0));
+      if (remaining <= 0) {
+        cancelRedirect();
+        window.location.assign(targetUrl);
+      }
+    }, 1000);
+  }
+  window.cancelRedirect = cancelRedirect;
+
+  function goToMyAppsNow() {
+    cancelRedirect();
+    window.location.assign("/citizen/my-arms-applications");
+  }
+  window.goToMyAppsNow = goToMyAppsNow;
+
+  const headingClass = "text-xl font-bold text-slate-800 mb-6 pb-2 border-b";
+
+  const steps = {
+    1: `
+      <h4 class="${headingClass}">Applicant Details</h4>
+      <div class="form-group"><label>Full Name</label><input class="form-control" id="applicant_name" placeholder="As per official documents"/></div>
+      <div class="form-group"><label>Aadhaar Number</label><input class="form-control" id="aadhaar_masked" placeholder="12-digit Aadhaar (auto-masked on submit)"/></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="form-group"><label>Mobile Number</label><input class="form-control" id="mobile_no" placeholder="+91"/></div>
+        <div class="form-group"><label>Email Address</label><input class="form-control" id="email_id" type="email"/></div>
+      </div>
+      <div class="form-group"><label>Date of Birth</label><input class="form-control" id="dob" type="date"/></div>
+      <div class="form-group"><label>Applicant Photo</label><input class="form-control py-1.5" id="applicant_photo" type="file"/></div>
+    `,
+    2: `
+      <h4 class="${headingClass}">Address & Jurisdiction</h4>
+      <div class="form-group"><label>Address Line 1</label><input class="form-control" id="address_line_1"/></div>
+      <div class="form-group"><label>Address Line 2</label><input class="form-control" id="address_line_2"/></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="form-group"><label>City/Village</label><input class="form-control" id="city_village"/></div>
+          <div class="form-group"><label>PIN Code</label><input class="form-control" id="pincode"/></div>
+      </div>
+      <div class="form-group"><label>District</label><select class="form-control" id="district"></select></div>
+      <div class="form-group"><label>Police Station</label><select class="form-control" id="police_station"></select></div>
+      <div class="form-group"><label>Tehsil</label><select class="form-control" id="tehsil"></select></div>
+      <p class="text-xs text-slate-400 italic mt-4">Note: Master filters will be active in Phase-2.</p>
+    `,
+    3: `
+      <h4 class="${headingClass}">Licence Request</h4>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="form-group"><label>Weapon Category</label><select class="form-control" id="weapon_category"></select></div>
+          <div class="form-group"><label>Weapon Type</label><select class="form-control" id="weapon_type"></select></div>
+      </div>
+      <div class="form-group"><label>Purpose</label><select class="form-control" id="purpose"></select></div>
+      <div class="form-group"><label>Quantity</label><input class="form-control" id="quantity_requested" type="number" value="1" min="1"/></div>
+      <div class="form-group"><label>Justification</label><textarea class="form-control h-24" id="justification"></textarea></div>
+    `,
+    4: `
+      <h4 class="${headingClass}">Medical & Declaration</h4>
+      <div class="form-group"><label>Medical Certificate (Attach)</label><input class="form-control py-1.5" id="medical_certificate" type="file"/></div>
+      <div class="form-group"><label>Medical Issue Date</label><input class="form-control" id="medical_issue_date" type="date"/></div>
+      <div class="mt-6 p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+        <label class="flex items-center space-x-3 cursor-pointer">
+            <input type="checkbox" id="declaration_accepted" class="w-4 h-4 text-gov-primary border-slate-300 rounded focus:ring-gov-primary">
+            <span class="text-slate-700 font-medium">I solemnly declare that I accept the terms of the Arms Act.</span>
+        </label>
+      </div>
+    `,
+    5: `
+      <h4 class="${headingClass}">Review & Submit</h4>
+      <div class="text-center py-6">
+          <div class="w-16 h-16 bg-blue-100 text-gov-primary rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </div>
+          <p class="text-slate-600 mb-6">Your application details are saved. Click <b>Submit Application</b> below to finalize.</p>
+          <button type="button" class="bg-green-600 text-white px-10 py-3 rounded-xl font-bold hover:bg-green-700 shadow-lg transition" id="submitBtn">Submit Final Application</button>
+          <div class="mt-4 text-xs font-mono text-slate-400 uppercase tracking-widest" id="reviewInfo"></div>
+      </div>
+    `
+  };
+
+  function escapeHtml(s) {
+    return String(s || "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+  }
+
+  function setMsg(text, ok = true) {
+    const msg = document.getElementById("msg");
+    msg.innerHTML = ok
+      ? `<div class="alert alert-info">${escapeHtml(text)}</div>`
+      : `<div class="alert alert-danger">${escapeHtml(text)}</div>`;
+  }
+
+  function getCSRF() {
+    return (window.frappe && frappe.csrf_token) ? frappe.csrf_token : null;
+  }
+
+  async function postJson(url, data) {
+    const csrf = getCSRF();
+    const r = await fetch(url, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: {
+        "Content-Type": "application/json",
+        ...(csrf ? { "X-Frappe-CSRF-Token": csrf } : {})
+      },
+      body: JSON.stringify(data || {})
+    });
+    const j = await r.json();
+    if (j.exc || j.exception) {
+      if (j._server_messages) {
+        try {
+          const msgs = JSON.parse(j._server_messages);
+          const pretty = msgs.map(m => {
+            try { return (JSON.parse(m).message || m); } catch(e) { return m; }
+          }).join(" | ");
+          throw new Error(pretty);
+        } catch (e) { throw new Error(j._server_messages); }
+      }
+      throw new Error(j.exception || "Server error");
+    }
+    return j.message;
+  }
+
+  async function callALIS(method, args) {
+    return await postJson(`/api/method/alisapp.api.${method}`, args || {});
+  }
+  async function callMaster(method, args) {
+    return await postJson(`/api/method/alisapp.master_api.${method}`, args || {});
+  }
+
+  function fillSelect(id, items, labelField, selectedValue) {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    sel.innerHTML = `<option value="">-- Select --</option>` + (items || []).map(x => {
+      const label = x[labelField] || x.name || "";
+      const selected = (selectedValue && x.name === selectedValue) ? "selected" : "";
+      return `<option value="${escapeHtml(x.name)}" ${selected}>${escapeHtml(label)}</option>`;
+    }).join("");
+  }
+
+  function fillSelectValue(id, items, selectedValue) {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    sel.innerHTML = `<option value="">-- Select --</option>` + (items || []).map(x => {
+      const val = x.value || "";
+      const label = x.label || x.value || "";
+      const selected = (selectedValue && val === selectedValue) ? "selected" : "";
+      return `<option value="${escapeHtml(val)}" ${selected}>${escapeHtml(label)}</option>`;
+    }).join("");
+  }
+
+  async function loadMastersForStep() {
+    if (current === 2) {
+      const districts = await callMaster("get_districts");
+      fillSelect("district", districts, "district_name", null);
+      fillSelect("police_station", [], "police_station_name", null);
+      fillSelect("tehsil", [], "tehsil_name", null);
+
+      const districtSel = document.getElementById("district");
+      if (districtSel) {
+        districtSel.onchange = async () => {
+          const d = districtSel.value || null;
+          const ps = await callMaster("get_police_stations", { district: d });
+          fillSelect("police_station", ps, "police_station_name", null);
+          const th = await callMaster("get_tehsils", { district: d });
+          fillSelect("tehsil", th, "tehsil_name", null);
+        };
+      }
+    }
+
+    if (current === 3) {
+      const cats = await callMaster("get_weapon_categories");
+      fillSelectValue("weapon_category", cats, null);
+      fillSelect("weapon_type", [], "weapon_type", null);
+
+      const purposes = await callMaster("get_purposes");
+      fillSelect("purpose", purposes, "purpose_description", null);
+
+      const catSel = document.getElementById("weapon_category");
+      const typeSel = document.getElementById("weapon_type");
+
+      if (catSel) {
+        catSel.onchange = async () => {
+          const cat = catSel.value || null;
+          const weaponTypes = await callMaster("get_weapon_types", { weapon_category: cat });
+          fillSelect("weapon_type", weaponTypes, "weapon_type", null);
+        };
+      }
+
+      if (typeSel) {
+        typeSel.onchange = async () => {
+          const typeName = typeSel.value || null;
+          if (!typeName) return;
+          const resp = await callMaster("get_weapon_category_by_type", { weapon_type_name: typeName });
+          if (resp && resp.weapon_category && catSel) {
+            catSel.value = resp.weapon_category;
+            const weaponTypes = await callMaster("get_weapon_types", { weapon_category: resp.weapon_category });
+            fillSelect("weapon_type", weaponTypes, "weapon_type", typeName);
+          }
+        };
+      }
+    }
+  }
+
+  function render() {
+    document.getElementById("panel").innerHTML = steps[current];
+    loadMastersForStep().catch(e => setMsg("Master error: " + (e.message || e), false));
+
+    for (let i = 1; i <= 5; i++) {
+      const el = document.getElementById("s" + i);
+      el.className = (i === current) ? "flex-1 text-center py-3 text-sm badge-primary" : "flex-1 text-center py-3 text-sm badge-light";
+    }
+
+    document.getElementById("prevBtn").disabled = (current === 1);
+    document.getElementById("nextBtn").disabled = (current === 5);
+
+    if (current === 5) {
+      document.getElementById("reviewInfo").innerText = docname ? ("Draft: " + docname) : "Draft not created yet.";
+      document.getElementById("submitBtn").onclick = submitNow;
+      document.getElementById("saveBtn").innerText = "Save";
+    } else {
+      document.getElementById("saveBtn").innerText = "Save & Continue";
+    }
+  }
+
+  async function createDraftIfNeeded() {
+    if (docname) return docname;
+    const resp = await callALIS("create_draft", {});
+    docname = resp.name;
+    setMsg("Draft created: " + docname);
+    return docname;
+  }
+
+  async function uploadFile(file, fieldname) {
+    const csrf = getCSRF();
+    const form = new FormData();
+    form.append("file", file);
+    form.append("is_private", "1");
+    form.append("doctype", "Arms Licence Application");
+    form.append("docname", docname);
+    form.append("fieldname", fieldname);
+
+    const r = await fetch("/api/method/upload_file", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: csrf ? { "X-Frappe-CSRF-Token": csrf } : {},
+      body: form
+    });
+    const j = await r.json();
+    if (j.exc || j.exception) throw new Error("Upload failed");
+    return j.message.file_url;
+  }
+
+  async function saveCurrent() {
+    await createDraftIfNeeded();
+    const payload = {};
+    const ids = [
+      "applicant_name", "aadhaar_masked", "mobile_no", "email_id", "dob",
+      "address_line_1", "address_line_2", "city_village", "pincode", "district", "police_station", "tehsil",
+      "weapon_category", "weapon_type", "purpose", "quantity_requested", "justification",
+      "medical_issue_date"
+    ];
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) payload[id] = el.value;
+    });
+
+    const dec = document.getElementById("declaration_accepted");
+    if (dec) payload["declaration_accepted"] = dec.checked ? 1 : 0;
+
+    const photo = document.getElementById("applicant_photo");
+    if (photo && photo.files && photo.files[0]) payload["applicant_photo"] = await uploadFile(photo.files[0], "applicant_photo");
+
+    const med = document.getElementById("medical_certificate");
+    if (med && med.files && med.files[0]) payload["medical_certificate"] = await uploadFile(med.files[0], "medical_certificate");
+
+    await callALIS("save_step", { name: docname, data: JSON.stringify(payload) });
+    setMsg("Saved: " + docname);
+  }
+
+  async function next() {
+    try {
+      await saveCurrent();
+      if (current < 5) current++;
+      render();
+    } catch (e) {
+      setMsg(e.message || "Save failed.", false);
+    }
+  }
+
+  function prev() {
+    if (current > 1) current--;
+    render();
+  }
+
+  function lockWizardUI() {
+    ["saveBtn", "nextBtn", "prevBtn", "submitBtn"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.disabled = true;
+    });
+  }
+
+  function showSubmitSuccess(name) {
+    const panel = document.getElementById("panel");
+    if (!panel) return;
+
+    panel.innerHTML = `
+      <div class="text-center py-10">
+        <div class="w-20 h-20 bg-green-100 text-green-700 rounded-full flex items-center justify-center mx-auto mb-5">
+          <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+
+        <h3 class="text-2xl font-extrabold text-slate-900 mb-2">Application Submitted Successfully</h3>
+
+        <p class="text-slate-600 mb-4">
+          Your reference number is
+          <span class="font-mono font-bold text-gov-primary">${escapeHtml(name)}</span>
+        </p>
+
+        <div class="mt-4 text-sm text-slate-500">
+          You will be redirected to <b>My Applications</b> in
+          <span class="font-bold text-gov-primary" id="redirectTimer">60</span> seconds.
+        </div>
+
+        <div class="mt-8 flex justify-center gap-4">
+          <button type="button" onclick="goToMyAppsNow()"
+            class="inline-flex items-center px-6 py-3 rounded-xl font-bold bg-gov-primary text-white hover:bg-blue-700 transition">
+            Go to My Applications Now
+          </button>
+
+          <button type="button" onclick="cancelRedirect()"
+            class="inline-flex items-center px-6 py-3 rounded-xl font-semibold border border-slate-300 text-slate-600 hover:bg-slate-50 transition">
+            Stay on this page
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  async function submitNow() {
+    try {
+      await saveCurrent();
+      lockWizardUI();
+
+      const resp = await callALIS("submit_application", { name: docname });
+      setMsg("Submitted successfully: " + resp.name, true);
+      showSubmitSuccess(resp.name);
+
+      startRedirectCountdown(`/citizen/my-arms-applications?submitted=${encodeURIComponent(resp.name)}`, 60);
+      docname = null;
+
+    } catch (e) {
+      const sb = document.getElementById("submitBtn");
+      if (sb) sb.disabled = false;
+      setMsg(e.message || "Submit failed.", false);
+    }
+  }
+
+  document.getElementById("prevBtn").onclick = prev;
+  document.getElementById("nextBtn").onclick = next;
+  document.getElementById("saveBtn").onclick = saveCurrent;
+
+  frappe.ready(() => render());
+})();
+</script>
+{% endblock %}

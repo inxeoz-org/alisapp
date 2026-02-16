@@ -1,0 +1,55 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+  <div id="citizen-root"></div>
+
+     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gov-primary': '#1D4ED8', // Indigo 700
+                        'gov-accent': '#FBBF24',  // Amber 400
+                        'gov-bg': '#F9FAFB',      // Light Gray background
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Load Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Base styles and scrollbar customization */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F9FAFA; /* gov-bg */
+        }
+        /* Custom scrollbar for government portal look */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #E5E7EB; }
+        ::-webkit-scrollbar-thumb { background: #9CA3AF; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #6B7280; }
+
+        /* General utility for hidden state */
+        .hidden { display: none; }
+
+        /* Specific styles for responsive sidebar toggle */
+        @media (min-width: 1024px) {
+            .sidebar-expanded { width: 280px; }
+            .sidebar-collapsed { width: 64px; }
+            .content-expanded { margin-left: 280px; }
+            .content-collapsed { margin-left: 64px; }
+        }
+    </style>
+  <script src="/assets/alisapp/js/citizen_portal.js"></script>
+
+  <script>
+    window.CITIZEN_PAGE = "{{ citizen_page }}";
+    window.CITIZEN_PAGE_TITLE = "{{ citizen_title }}";
+  </script>
+{% endblock %}

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MP Arms Command Center - Home Department</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .heat-cell { font-size: 10px; padding: 4px; border-radius: 4px; text-align: center; border: 1px solid rgba(0,0,0,0.05); }
+        .heat-high { background-color: #fee2e2; color: #991b1b; }
+        .heat-med { background-color: #fef3c7; color: #92400e; }
+        .heat-low { background-color: #d1fae5; color: #065f46; }
+        .critical-row { background-color: #fee2e2 !important; border-left: 3px solid #dc2626; }
+        .caution-row { background-color: #fffbeb !important; border-left: 3px solid #d97706; }
+    </style>
+</head>
+<body class="bg-[#f3f4f6] font-sans text-slate-800">
+
+    <header class="bg-[#1e1b4b] text-white p-4 flex justify-between items-center shadow-lg">
+        <div class="flex items-center space-x-3">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Emblem_of_Madhya_Pradesh.svg/1200px-Emblem_of_Madhya_Pradesh.svg.png" class="h-10">
+            <div>
+                <h1 class="text-lg font-bold">MP ARMS COMMAND CENTER</h1>
+                <p class="text-[10px] text-indigo-300 uppercase">Department of Home • Government of Madhya Pradesh</p>
+            </div>
+        </div>
+        <button class="bg-[#4f46e5] text-xs font-bold px-4 py-2 rounded uppercase tracking-tighter">Download Annual Report</button>
+    </header>
+
+    <main class="p-6 space-y-6">
+        
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+            <div class="bg-white p-4 rounded shadow border-t-4 border-indigo-500">
+                <h3 class="text-[10px] text-gray-500 font-bold uppercase">Total Registered Arms</h3>
+                <p class="text-2xl font-black">2,41,802</p>
+                <span class="text-[10px] text-green-600 font-bold">↑ 4.2% Year-on-Year</span>
+            </div>
+            <div class="bg-white p-4 rounded shadow border-t-4 border-blue-500">
+                <h3 class="text-[10px] text-gray-500 font-bold uppercase">Licensed Dealers</h3>
+                <p class="text-2xl font-black">1,104</p>
+                <span class="text-[10px] text-slate-400">55 Districts Active</span>
+            </div>
+            <div class="bg-white p-4 rounded shadow border-t-4 border-emerald-500">
+                <h3 class="text-[10px] text-gray-500 font-bold uppercase">Revenue Generated (FY 25-26)</h3>
+                <p class="text-2xl font-black">₹ 14.2 Cr</p>
+                <span class="text-[10px] text-blue-600">License fees + Renewals</span>
+            </div>
+            <div class="bg-white p-4 rounded shadow border-t-4 border-orange-500">
+                <h3 class="text-[10px] text-gray-500 font-bold uppercase">Ammunition Sales (M-T-D)</h3>
+                <p class="text-2xl font-black">8.4M</p>
+                <span class="text-[10px] text-slate-400">Rounds Issued</span>
+            </div>
+            <div class="bg-white p-4 rounded shadow border-t-4 border-red-500">
+                <h3 class="text-[10px] text-gray-500 font-bold uppercase">Verification Pending</h3>
+                <p class="text-2xl font-black text-red-600">1,204</p>
+                <span class="text-[10px] text-red-500 font-bold">Critical Action Req.</span>
+            </div>
+        </div>
+
+        <section class="bg-white p-6 rounded shadow">
+            <div class="flex justify-between items-center mb-4">
+                <div>
+                    <h2 class="text-lg font-bold">District-wise Arms Inventory Density</h2>
+                    <p class="text-xs text-gray-400 italic">Live count of firearms per district across all 55 administrative units</p>
+                </div>
+                <div class="flex space-x-2 text-[9px] font-bold">
+                    <span class="px-2 py-1 bg-red-100 text-red-700 rounded border border-red-200 uppercase">High (>5000)</span>
+                    <span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded border border-yellow-200 uppercase">Med (1000-5000)</span>
+                    <span class="px-2 py-1 bg-green-100 text-green-700 rounded border border-green-200 uppercase">Low (<1000)</span>
+                </div>
+            </div>
+            <div id="heatmapGrid" class="grid grid-cols-4 md:grid-cols-7 lg:grid-cols-10 gap-2">
+                </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded shadow">
+                <h2 class="text-md font-bold mb-4">Arms Procurement vs. Sales Trend (Annual)</h2>
+                <canvas id="armsTrendChart" height="150"></canvas>
+            </div>
+            <div class="bg-white p-6 rounded shadow">
+                <h2 class="text-md font-bold mb-4">Ammunition Consumption Trend (Annual)</h2>
+                <canvas id="ammoTrendChart" height="150"></canvas>
+            </div>
+        </div>
+
+        <h2 class="text-xl font-bold mt-10 mb-4 flex items-center">
+            Automated Audit: Top 10 Dealer Performance 
+            <span class="ml-3 px-2 py-1 bg-slate-200 text-slate-500 rounded text-[10px] uppercase">Feb 2026 Cycle</span>
+        </h2>
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+            <div class="bg-white rounded shadow overflow-hidden">
+                <div class="bg-indigo-600 p-3 text-white font-bold text-xs uppercase">Top 10 Procurement (Stock In)</div>
+                <table class="w-full text-[11px] text-left">
+                    <thead class="bg-slate-50 border-b">
+                        <tr><th class="p-2">DEALER</th><th class="p-2">PROCURED</th><th class="p-2">AUDIT</th></tr>
+                    </thead>
+                    <tbody id="proc-table" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+
+            <div class="bg-white rounded shadow overflow-hidden">
+                <div class="bg-emerald-600 p-3 text-white font-bold text-xs uppercase">Top 10 Arms Sales (Citizen)</div>
+                <table class="w-full text-[11px] text-left">
+                    <thead class="bg-slate-50 border-b">
+                        <tr><th class="p-2">DEALER</th><th class="p-2">SOLD</th><th class="p-2">VS PROCURED</th></tr>
+                    </thead>
+                    <tbody id="sales-table" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+
+            <div class="bg-white rounded shadow overflow-hidden">
+                <div class="bg-orange-600 p-3 text-white font-bold text-xs uppercase">Top 10 Ammo Sales (Rounds)</div>
+                <table class="w-full text-[11px] text-left">
+                    <thead class="bg-slate-50 border-b">
+                        <tr><th class="p-2">DEALER</th><th class="p-2">ROUNDS</th><th class="p-2">RISK LEVEL</th></tr>
+                    </thead>
+                    <tbody id="ammo-table" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-6">
+            <div class="lg:col-span-2 bg-white p-6 rounded shadow">
+                <h2 class="text-md font-bold mb-4">Ammunition Inventory by Category</h2>
+                <canvas id="ammoInventoryChart" height="150"></canvas>
+            </div>
+            <div class="bg-white p-6 rounded shadow">
+                <h2 class="text-md font-bold text-red-700 mb-4">Flagged Transactions</h2>
+                <div class="space-y-4">
+                    <div class="p-4 bg-red-50 border border-red-100 rounded flex gap-3">
+                        <span class="text-red-600">⚠️</span>
+                        <div>
+                            <p class="text-xs font-bold">Bulk Purchase Alert</p>
+                            <p class="text-[10px] text-slate-500">Shakti Gun House (Indore) - 50 units in 24 hrs.</p>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-orange-50 border border-orange-100 rounded flex gap-3">
+                        <span class="text-orange-600">⏳</span>
+                        <div>
+                            <p class="text-xs font-bold">License Expiry</p>
+                            <p class="text-[10px] text-slate-500">12 Dealers in Gwalior region expiring in < 15 days.</p>
+                        </div>
+                    </div>
+                    <button class="w-full py-2 bg-indigo-600 text-white rounded text-xs font-bold uppercase hover:bg-indigo-700 transition">View All Reports</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Heatmap Grid Generation
+        const districts = ['Agar Malwa', 'Alirajpur', 'Anuppur', 'Ashoknagar', 'Balaghat', 'Barwani', 'Betul', 'Bhind', 'Bhopal', 'Burhanpur', 'Chhatarpur', 'Chhindwara', 'Damoh', 'Datia', 'Dewas', 'Dhar', 'Dindori', 'Guna', 'Gwalior', 'Harda', 'Narmadapuram', 'Indore', 'Jabalpur', 'Jhabua', 'Katni', 'Khandwa', 'Khargone', 'Mandla', 'Mandsaur', 'Mauganj', 'Morena', 'Narsinghpur', 'Neemuch', 'Niwari', 'Panna', 'Raisen', 'Rajgarh', 'Ratlam', 'Rewa', 'Sagar', 'Satna', 'Sehore', 'Seoni', 'Shahdol', 'Shajapur', 'Sheopur', 'Shivpuri', 'Sidhi', 'Singrauli', 'Tikamgarh', 'Ujjain', 'Umaria', 'Vidisha', 'Maihar', 'Pandhurna'];
+        const grid = document.getElementById('heatmapGrid');
+        districts.forEach(d => {
+            const count = Math.floor(Math.random() * 8000) + 100;
+            const style = count > 5000 ? 'heat-high' : count > 1000 ? 'heat-med' : 'heat-low';
+            grid.innerHTML += `<div class="heat-cell ${style}"><p class="font-bold truncate">${d}</p><p class="opacity-70">${count}</p></div>`;
+        });
+
+        // Charts Configuration
+        const months = ['Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb'];
+        
+        // Line Chart: Procurement vs Sales
+        new Chart(document.getElementById('armsTrendChart'), {
+            type: 'line',
+            data: {
+                labels: months,
+                datasets: [
+                    { label: 'Procurement', data: [800, 1000, 1100, 850, 1200, 1400, 1300, 1550, 1400, 1200, 1600, 1450], borderColor: '#6366f1', tension: 0.4 },
+                    { label: 'Sales', data: [600, 750, 900, 700, 1000, 1200, 1100, 1400, 1250, 1000, 1450, 1300], borderColor: '#10b981', tension: 0.4 }
+                ]
+            }
+        });
+
+        // Bar Chart: Ammo Consumption
+        new Chart(document.getElementById('ammoTrendChart'), {
+            type: 'bar',
+            data: {
+                labels: months,
+                datasets: [{ label: 'Rounds Issued (Millions)', data: [4.2, 3.8, 5.1, 4.5, 6.2, 5.8, 7.1, 8.4, 7.9, 6.5, 8.1, 7.4], backgroundColor: '#f97316' }]
+            }
+        });
+
+        // Horizontal Bar: Ammo Inventory
+        new Chart(document.getElementById('ammoInventoryChart'), {
+            type: 'bar',
+            options: { indexAxis: 'y' },
+            data: {
+                labels: ['9mm Pistol', '.32 Revolver', '12 Bore', 'Double Barrel', 'Air Gun Pellets'],
+                datasets: [{ label: 'Current Stock (Units)', data: [45000, 32000, 89000, 15000, 120000], backgroundColor: '#6366f1' }]
+            }
+        });
+
+        // Audit Table Data Population
+        const dealers = [
+            { name: "MP Gun House", proc: 500, sold: 520, ammo: 12000 },
+            { name: "Central Armorers", proc: 800, sold: 780, ammo: 45000 },
+            { name: "Vindhya Arms", proc: 300, sold: 150, ammo: 8000 },
+            { name: "Chambal Store", proc: 1000, sold: 1050, ammo: 95000 },
+            { name: "Bhopal Shastra", proc: 400, sold: 395, ammo: 15000 },
+            { name: "Gwalior Defense", proc: 600, sold: 550, ammo: 32000 },
+            { name: "Malwa Traders", proc: 200, sold: 195, ammo: 5000 },
+            { name: "Satpura Arms", proc: 700, sold: 650, ammo: 22000 },
+            { name: "Rewa Gun Co.", proc: 150, sold: 160, ammo: 3000 },
+            { name: "Ujjain Armor", proc: 900, sold: 850, ammo: 40000 }
+        ];
+
+        dealers.forEach(d => {
+            const saleRatio = (d.sold/d.proc) * 100;
+            document.getElementById('proc-table').innerHTML += `<tr><td class="p-2 font-semibold">${d.name}</td><td class="p-2">${d.proc}</td><td class="p-2 text-indigo-600 font-bold">VERIFIED</td></tr>`;
+            
+            let status = saleRatio > 100 ? `<span class="bg-red-600 text-white px-1 rounded">CRITICAL: STOCK MISMATCH</span>` : saleRatio > 85 ? `<span class="text-amber-600 font-bold uppercase tracking-tighter">Caution: High Turnover</span>` : `<span class="text-green-600 font-bold uppercase tracking-tighter">Normal</span>`;
+            let riskRow = saleRatio > 100 ? 'critical-row' : saleRatio > 85 ? 'caution-row' : '';
+            document.getElementById('sales-table').innerHTML += `<tr class="${riskRow}"><td class="p-2 font-semibold">${d.name}</td><td class="p-2">${d.sold}</td><td class="p-2 text-[8px] font-black">${status}</td></tr>`;
+            
+            let ammoRisk = d.ammo > 40000 ? `<span class="text-orange-700 font-bold uppercase">Investigate Bulk</span>` : `PASS`;
+            document.getElementById('ammo-table').innerHTML += `<tr class="${d.ammo > 40000 ? 'caution-row' : ''}"><td class="p-2 font-semibold">${d.name}</td><td class="p-2">${d.ammo.toLocaleString()}</td><td class="p-2 text-[8px] font-black">${ammoRisk}</td></tr>`;
+        });
+    </script>
+</body>
+</html>

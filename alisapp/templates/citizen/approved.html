@@ -1,0 +1,20 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+  <section class="card">
+    <h2>Approved Licences</h2>
+    <p>Show all approved applications here.</p>
+
+    <div id="approvedTable" class="table-wrap">
+      <!-- Render server-side table OR load via API -->
+    </div>
+  </section>
+{% endblock %}
+
+{% block page_scripts %}
+  <script src="/static/js/citizen.js"></script>
+  <script>
+    // optionally: load approved list
+    // CitizenPages.loadApproved();
+  </script>
+{% endblock %}

@@ -1,0 +1,1 @@
+NOTE: app of documents should be created first to get the patches working

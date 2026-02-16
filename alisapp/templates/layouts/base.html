@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ title }} | ALIS</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">ALIS</div>
+    <div class="page-title">{{ title }}</div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <nav class="nav">
+        <a href="/citizen/dashboard" class="nav-item">Dashboard</a>
+        <a href="/citizen/apply" class="nav-item">Apply</a>
+        <a href="/citizen/status" class="nav-item">Status</a>
+        <a href="/citizen/approved" class="nav-item">Approved</a>
+        <a href="/citizen/notifications" class="nav-item">Notifications</a>
+        <a href="/citizen/profile" class="nav-item">Profile</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <script src="/static/js/common.js"></script>
+  {% block page_scripts %}{% endblock %}
+</body>
+</html>

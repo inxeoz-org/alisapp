@@ -1,0 +1,101 @@
+{# Public Citizen Base Layout (for login/register/public pages) #}
+{% extends "templates/web.html" %}
+
+{% block title %}{{ title or "ALIS Portal" }}{% endblock %}
+
+{% block head_include %}
+  {{ super() }}
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'gov-navy': '#0F172A',
+            'gov-blue': '#1E40AF',
+            'gov-primary': '#1D4ED8',
+            'slate-surface': '#F8FAFC'
+          },
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { font-family: Inter, sans-serif; background:#F8FAFC; color:#1e293b; }
+
+    /* Hide ONLY Frappe/theme default website navbar/header containers */
+    header.navbar,
+    header.navbar.navbar-expand-lg,
+    nav.navbar,
+    nav.navbar.navbar-expand-lg,
+    .navbar.navbar-expand-lg,
+    .website-navbar,
+    .web-header,
+    .page-header,
+    .topbar,
+    #website-navbar,
+    #navbar {
+      display: none !important;
+      visibility: hidden !important;
+      height: 0 !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+    }
+
+    /* Hide ONLY Frappe default website footer containers
+       IMPORTANT: do NOT hide generic <footer> (that kills our footer_public.html) */
+    .web-footer,
+    footer.web-footer,
+    #footer {
+      display: none !important;
+    }
+
+    /* Remove extra spacing/containers */
+    .page_content,
+    .page-content,
+    main.container,
+    .container.page-container,
+    .page-container {
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+      max-width: 100% !important;
+      width: 100% !important;
+    }
+  </style>
+{% endblock %}
+
+{# Ensure theme blocks don't inject anything #}
+{% block navbar %}{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{# Render our navbar + page + footer in page_content (most reliable) #}
+{% block page_content %}
+  {% block head_extra %}{% endblock %}
+  
+  <div class="min-h-screen flex flex-col bg-slate-surface text-slate-800"> 
+
+    {% include "templates/includes/citizen/navbar_public.html" %}
+
+    <main class="flex-grow">
+      {% block content %}{% endblock %}
+    </main>
+
+    {% include "templates/includes/citizen/footer_public.html" %}
+
+  </div>
+{% endblock %}
+
+{% block script %}
+  {{ super() }}
+  {% block page_script %}{% endblock %}
+{% endblock %}
