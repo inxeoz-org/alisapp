@@ -1,1 +1,1 @@
-ALIS-APP
+alis_app
